@@ -46,7 +46,7 @@ export const Pen = memo(function Pen({
 
         p.push({
             id: 'body',
-            geometry: <cylinderGeometry args={[radius, radius, bodyL, 32]} />,
+            geometry: <cylinderGeometry args={[radius, radius, bodyL, 20]} />,
             position: [0, 0, 0],
             color: colorBody,
             outlineColor,
@@ -58,7 +58,7 @@ export const Pen = memo(function Pen({
 
         p.push({
             id: 'tip',
-            geometry: <cylinderGeometry args={[tipRadius, radius * 0.9, tipL, 32]} />,
+            geometry: <cylinderGeometry args={[tipRadius, radius * 0.9, tipL, 20]} />,
             position: [0, bodyL / 2 + tipL / 2, 0],
             color: colorTip,
             outlineColor,
@@ -70,7 +70,7 @@ export const Pen = memo(function Pen({
 
         p.push({
             id: 'tail',
-            geometry: <cylinderGeometry args={[radius * 0.9, radius * 0.4, tailL, 32]} />,
+            geometry: <cylinderGeometry args={[radius * 0.9, radius * 0.4, tailL, 20]} />,
             position: [0, -bodyL / 2 - tailL / 2, 0],
             color: colorTail,
             outlineColor,

@@ -71,7 +71,7 @@ export const DetectiveHatSimple = memo(function DetectiveHatSimple({
             push(xi, heightBot,      zi, 0, v); bi.push(verts.length/3-1)
             push(xo, heightBot,      zo, 1, v); bo.push(verts.length/3-1)
         }
-        const strip=(a:number[],b:number[],w=1)=>{ for(let i=0;i<a.length-1;i++){ const a0=a[i],a1=a[i+1],b0=b[i],b1=b[i+1]; w>0? indices.push(a0,b0,b1, a0,b1,a1) : indices.push(a0,b1,b0, a0,a1,b1)}}
+        const strip=(a:number[],b:number[],w=1)=>{ for(let i=0;i<a.length-1;i++){ const a0=a[i],a1=a[i+1],b0=b[i],b1=b[i+1]; if(w>0){ indices.push(a0,b0,b1, a0,b1,a1) } else { indices.push(a0,b1,b0, a0,a1,b1) }}}
         strip(ti,to,+1)
         strip(bo,bi,+1)
         strip(to,bo,+1)
@@ -104,7 +104,7 @@ export const DetectiveHatSimple = memo(function DetectiveHatSimple({
             push(rInnerBottom*c, hBot, rInnerBottom*s, 0, v); ib.push(verts.length/3-1)
             push(rInnerTop*c,    hTop, rInnerTop*s,    1, v); it.push(verts.length/3-1)
         }
-        const strip=(a:number[],b:number[],w=1)=>{ for(let i=0;i<a.length-1;i++){ const a0=a[i],a1=a[i+1],b0=b[i],b1=b[i+1]; w>0? indices.push(a0,b0,b1, a0,b1,a1) : indices.push(a0,b1,b0, a0,a1,b1)}}
+        const strip=(a:number[],b:number[],w=1)=>{ for(let i=0;i<a.length-1;i++){ const a0=a[i],a1=a[i+1],b0=b[i],b1=b[i+1]; if(w>0){ indices.push(a0,b0,b1, a0,b1,a1) } else { indices.push(a0,b1,b0, a0,a1,b1) }}}
         strip(ob, ot, +1)
         strip(it, ib, +1)
 
@@ -132,7 +132,7 @@ export const DetectiveHatSimple = memo(function DetectiveHatSimple({
             push(xi, yBot, zi, 0, v); bi.push(verts.length/3-1)
             push(xo, yBot, zo, 1, v); bo.push(verts.length/3-1)
         }
-        const strip=(a:number[],b:number[],w=1)=>{ for(let i=0;i<a.length-1;i++){ const a0=a[i],a1=a[i+1],b0=b[i],b1=b[i+1]; w>0? indices.push(a0,b0,b1, a0,b1,a1) : indices.push(a0,b1,b0, a0,a1,b1)}}
+        const strip=(a:number[],b:number[],w=1)=>{ for(let i=0;i<a.length-1;i++){ const a0=a[i],a1=a[i+1],b0=b[i],b1=b[i+1]; if(w>0){ indices.push(a0,b0,b1, a0,b1,a1) } else { indices.push(a0,b1,b0, a0,a1,b1) }}}
         strip(ti,to,+1)
         strip(bo,bi,+1)
         strip(to,bo,+1)

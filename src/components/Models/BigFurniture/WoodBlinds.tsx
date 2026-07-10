@@ -2,6 +2,7 @@
 import React, { memo, useMemo } from 'react'
 import * as THREE from 'three'
 import { ModelGroup, PartSpec } from '@/components/Models/Generic/ModelGroup'
+import { InstancedBoxes, BoxInstance } from '@/components/Models/Generic/InstancedBoxes'
 import type { Vec3 } from '@/components/Types/room'
 import { useQuality } from '@/components/Settings/QualityContext'
 
@@ -91,17 +92,8 @@ export const WoodBlinds = memo(function WoodBlinds({
                 receiveShadow: true,
             })
 
-            for (let i = 0; i < slatCount; i++) {
-                const y = yStart - i * pitch
-                p.push({
-                    id: 'slat',
-                    geometry: <boxGeometry args={[W, slatT, slatD]} />,
-                    position: [0, y, 0],
-                    rotation: [openRad, 0, 0],
-                    color, outlineColor, roughness: 0.95, metalness: 0.02, boundingRadius: Math.max(W, slatD) * 0.55,
-                    receiveShadow: true, castShadow: quality === 'high',
-                })
-            }
+            // Slats are rendered as a single InstancedMesh (see `extras` below)
+            // rather than one Outlined mesh each — collapses ~35 draw calls to 1.
 
             if (showLadders) {
                 const ladderTop = yHeadBottom
@@ -125,6 +117,16 @@ export const WoodBlinds = memo(function WoodBlinds({
 
     const hitbox: { size: Vec3; center: Vec3 } = { size: [W, H, Math.max(D, slatD)] as Vec3, center: [0, 0, 0] }
 
+    const slatMat = materialsById?.slat
+    const slatInstances = useMemo<BoxInstance[]>(() => {
+        if (!showDetails) return []
+        const arr: BoxInstance[] = []
+        for (let i = 0; i < slatCount; i++) {
+            arr.push({ position: [0, yStart - i * pitch, 0], rotation: [openRad, 0, 0] })
+        }
+        return arr
+    }, [showDetails, slatCount, yStart, pitch, openRad])
+
     return (
         <ModelGroup
             {...rest}
@@ -138,6 +140,21 @@ export const WoodBlinds = memo(function WoodBlinds({
             outlineScale={outlineScale}
             disableOutline
             inspectDisableOutline
+            extras={
+                slatInstances.length > 0 ? (
+                    <InstancedBoxes
+                        dims={[W, slatT, slatD]}
+                        instances={slatInstances}
+                        color={slatMat?.color ?? color}
+                        roughness={slatMat?.roughness ?? 0.95}
+                        metalness={slatMat?.metalness ?? 0.02}
+                        textureUrl={slatMat?.textureUrl}
+                        texturePixelated={slatMat?.texturePixelated}
+                        castShadow={quality === 'high'}
+                        receiveShadow
+                    />
+                ) : null
+            }
         />
     )
 })

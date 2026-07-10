@@ -40,6 +40,64 @@ type OutlinedProps = CommonTransform & {
 }
 
 /**
+ * Per-frame updater mounted ONLY for magnifier-reveal meshes.
+ *
+ * Extracting this means the ~hundreds of ordinary opaque meshes in the scene no
+ * longer each subscribe a `useFrame` that did nothing but write a ref that was
+ * never read. Here it toggles the mesh's shadow casting and feeds the lens mask
+ * uniforms into the outline's patched shader.
+ */
+function MagnifierMaskUpdater({
+    meshRef,
+    outlineMatRef,
+}: {
+    meshRef: React.RefObject<THREE.Mesh | null>
+    outlineMatRef: React.RefObject<THREE.MeshBasicMaterial | null>
+}) {
+    const { camera } = useThree()
+    const { lensMaskRef } = useMagnifierState()
+    const center = React.useMemo(() => new THREE.Vector3(), [])
+
+    useFrame(() => {
+        const mesh = meshRef.current
+        const mask = lensMaskRef.current
+        const persp = camera as THREE.PerspectiveCamera
+
+        if (mesh) {
+            if (!mask || !mask.active) {
+                mesh.castShadow = false
+            } else {
+                mesh.getWorldPosition(center)
+                center.project(persp)
+                const aspect = persp.aspect || 1
+
+                let dx = center.x - mask.origin[0]
+                const dy = center.y - mask.origin[1]
+                dx *= aspect
+
+                const dist = Math.sqrt(dx * dx + dy * dy)
+                mesh.castShadow = dist <= mask.radius + 0.05
+            }
+        }
+
+        const outlineMat = outlineMatRef.current as any
+        const shader = outlineMat?.userData?.maskShader
+        if (!shader) return
+
+        if (!mask || !mask.active) {
+            shader.uniforms.uMaskActive.value = 0
+        } else {
+            shader.uniforms.uMaskActive.value = 1
+            shader.uniforms.uMaskOrigin.value.fromArray(mask.origin)
+            shader.uniforms.uMaskRadius.value = mask.radius
+            shader.uniforms.uAspect.value = persp.aspect || 1
+        }
+    })
+
+    return null
+}
+
+/**
  * Single outlined mesh with optional texture, inspect behavior and magnifier support.
  *
  * Responsibilities:
@@ -84,79 +142,11 @@ export function Outlined({
 
     const meshRef = React.useRef<THREE.Mesh | null>(null)
     const outlineMatRef = React.useRef<THREE.MeshBasicMaterial | null>(null)
-    const visibleForShadowRef = React.useRef<boolean>(!magnifierRevealMaterial)
-
-    const { camera } = useThree()
-    const { lensMaskRef } = useMagnifierState()
-
-    const tmp = React.useMemo(
-        () => ({
-            center: new THREE.Vector3(),
-        }),
-        []
-    )
 
     const tex = useManagedTexture(textureUrl, {
         minFilter: texturePixelated ? THREE.NearestFilter : THREE.LinearFilter,
         magFilter: texturePixelated ? THREE.NearestFilter : THREE.LinearFilter,
         generateMipmaps: !texturePixelated,
-    })
-
-    useFrame(() => {
-        if (!magnifierRevealMaterial) {
-            visibleForShadowRef.current = true
-        } else {
-            const mesh = meshRef.current
-            if (!mesh) {
-                visibleForShadowRef.current = false
-            } else {
-                const mask = lensMaskRef.current
-                if (!mask || !mask.active) {
-                    visibleForShadowRef.current = false
-                    mesh.castShadow = false
-                } else {
-                    const { center } = tmp
-                    mesh.getWorldPosition(center)
-
-                    const persp = camera as THREE.PerspectiveCamera
-                    const ndc = center.clone().project(persp)
-                    const aspect = persp.aspect || 1
-
-                    const lensX = mask.origin[0]
-                    const lensY = mask.origin[1]
-
-                    let dx = ndc.x - lensX
-                    let dy = ndc.y - lensY
-                    dx *= aspect
-
-                    const dist = Math.sqrt(dx * dx + dy * dy)
-                    const maxR = mask.radius + 0.05
-
-                    const visible = dist <= maxR
-
-                    visibleForShadowRef.current = visible
-                    mesh.castShadow = visible
-                }
-            }
-        }
-
-        if (!magnifierRevealMaterial) return
-
-        const outlineMat = outlineMatRef.current as any
-        const shader = outlineMat?.userData?.maskShader
-        if (!shader) return
-
-        const mask = lensMaskRef.current
-        const persp = camera as THREE.PerspectiveCamera
-
-        if (!mask || !mask.active) {
-            shader.uniforms.uMaskActive.value = 0
-        } else {
-            shader.uniforms.uMaskActive.value = 1
-            shader.uniforms.uMaskOrigin.value.fromArray(mask.origin)
-            shader.uniforms.uMaskRadius.value = mask.radius
-            shader.uniforms.uAspect.value = persp.aspect || 1
-        }
     })
 
     useCursor(canInteract && isHover)
@@ -204,6 +194,9 @@ export function Outlined({
 
     return (
         <group position={position} rotation={rotation} scale={scale} {...bind}>
+            {magnifierRevealMaterial && (
+                <MagnifierMaskUpdater meshRef={meshRef} outlineMatRef={outlineMatRef} />
+            )}
             <mesh
                 ref={meshRef}
                 renderOrder={0}

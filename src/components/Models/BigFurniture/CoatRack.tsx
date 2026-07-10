@@ -2,6 +2,7 @@
 import React, { memo, useMemo } from 'react'
 import * as THREE from 'three'
 import { ModelGroup, PartSpec } from '@/components/Models/Generic/ModelGroup'
+import { InstancedGeometry, BoxInstance } from '@/components/Models/Generic/InstancedBoxes'
 import type { Vec3 } from '@/components/Types/room'
 
 type Inherited = Omit<React.ComponentProps<typeof ModelGroup>, 'parts' | 'materialsById'>
@@ -63,10 +64,6 @@ export const CoatRack = memo(function CoatRack({
                                                    materialsById,
                                                    ...rest
                                                }: CoatRackProps) {
-    const tube = (pts: THREE.Vector3[], radius: number, radial = 12, segs = 60) => (
-        <tubeGeometry args={[new THREE.CatmullRomCurve3(pts), segs, radius, radial, false]} />
-    )
-
     // Derived basics
     const baseY = height * baseAttachRatio
     const dropToFloor = Math.max(0.001, baseY - groundY)
@@ -146,35 +143,9 @@ export const CoatRack = memo(function CoatRack({
             color, outlineColor, boundingRadius: ringRadius + ringThickness,
         })
 
-        // 4 base legs
-        for (let i = 0; i < 4; i++) {
-            const a = (i * Math.PI) / 2
-            p.push({
-                id: 'leg',
-                geometry: tube(makeLegPoints(a), legThickness, 14, 70),
-                color, outlineColor, boundingRadius: reach,
-            })
-        }
-
-        // 4 top hooks
-        for (let i = 0; i < 4; i++) {
-            const a = (i * Math.PI) / 2
-            p.push({
-                id: 'hook',
-                geometry: tube(makeTopHookPoints(a), hookThickness, 12, 60),
-                color, outlineColor, boundingRadius: hookReach + hookRise,
-            })
-        }
-
-        // 4 mid hooks (between the big ones)
-        for (let i = 0; i < 4; i++) {
-            const a = (i * Math.PI) / 2 + Math.PI / 4
-            p.push({
-                id: 'hook',
-                geometry: tube(makeMidHookPoints(a), hookThickness * 0.9, 12, 48),
-                color, outlineColor, boundingRadius: hookReach * 0.8,
-            })
-        }
+        // 4 base legs + 4 top hooks + 4 mid hooks are rendered as three
+        // InstancedMeshes (each set is Y-rotations of one base geometry) — see
+        // `extras` below. Collapses 12 dense tube draw calls / geometry builds to 3.
 
         // Feet pads
         const padR = footPadRadius ?? legThickness * 0.9
@@ -210,6 +181,34 @@ export const CoatRack = memo(function CoatRack({
         color, outlineColor
     ])
 
+    // Instanced tube geometries: built once at angle 0; the four Y-rotated copies
+    // are placed via per-instance transforms. makeX(a) === Ry(a)·makeX(0) (the
+    // base point sits on the Y axis and only `dir` rotates), so this is exact.
+    const legGeo = useMemo(
+        () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(makeLegPoints(0)), 36, legThickness, 8, false),
+        [height, baseAttachRatio, groundY, legAngleDeg, baseSpread, legThickness]
+    )
+    const topHookGeo = useMemo(
+        () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(makeTopHookPoints(0)), 32, hookThickness, 8, false),
+        [height, hookReach, hookRise, hookThickness]
+    )
+    const midHookGeo = useMemo(
+        () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(makeMidHookPoints(0)), 28, hookThickness * 0.9, 8, false),
+        [height, hookReach, hookRise, hookThickness]
+    )
+
+    const quarterTurns = useMemo<BoxInstance[]>(
+        () => [0, 1, 2, 3].map((i) => ({ position: [0, 0, 0] as Vec3, rotation: [0, (i * Math.PI) / 2, 0] as Vec3 })),
+        []
+    )
+    const midHookInstances = useMemo<BoxInstance[]>(
+        () => [0, 1, 2, 3].map((i) => ({ position: [0, 0, 0] as Vec3, rotation: [0, (i * Math.PI) / 2 + Math.PI / 4, 0] as Vec3 })),
+        []
+    )
+
+    const legMat = (materialsById as any)?.leg ?? {}
+    const hookMat = (materialsById as any)?.hook ?? {}
+
     const hitboxSize: Vec3 = [reach * 2.1, height, reach * 2.1]
     const hitboxCenter: Vec3 = [0, height / 2, 0]
 
@@ -224,6 +223,43 @@ export const CoatRack = memo(function CoatRack({
             hoverColor={hoverColor}
             initialRotation={initialRotation}
             outlineScale={outlineScale}
+            extras={
+                <>
+                    <InstancedGeometry
+                        geometry={legGeo}
+                        instances={quarterTurns}
+                        color={legMat.color ?? color}
+                        textureUrl={legMat.textureUrl}
+                        texturePixelated={legMat.texturePixelated}
+                        roughness={legMat.roughness ?? 0.35}
+                        metalness={legMat.metalness ?? 0.85}
+                        castShadow
+                        receiveShadow
+                    />
+                    <InstancedGeometry
+                        geometry={topHookGeo}
+                        instances={quarterTurns}
+                        color={hookMat.color ?? color}
+                        textureUrl={hookMat.textureUrl}
+                        texturePixelated={hookMat.texturePixelated}
+                        roughness={hookMat.roughness ?? 0.3}
+                        metalness={hookMat.metalness ?? 0.85}
+                        castShadow
+                        receiveShadow
+                    />
+                    <InstancedGeometry
+                        geometry={midHookGeo}
+                        instances={midHookInstances}
+                        color={hookMat.color ?? color}
+                        textureUrl={hookMat.textureUrl}
+                        texturePixelated={hookMat.texturePixelated}
+                        roughness={hookMat.roughness ?? 0.3}
+                        metalness={hookMat.metalness ?? 0.85}
+                        castShadow
+                        receiveShadow
+                    />
+                </>
+            }
         />
     )
 })

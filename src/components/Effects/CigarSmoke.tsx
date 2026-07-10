@@ -58,7 +58,9 @@ export default function CigarSmokeFlat({
                                            footPinchV = 0.12,
                                            ...rest
                                        }: Props) {
-    const segU = 18, segV = 72
+    // Soft, low-contrast plume — a coarse mesh is visually indistinguishable at
+    // this render resolution but roughly a third of the per-frame vertex work.
+    const segU = 10, segV = 36
     const geo = React.useMemo(() => new THREE.PlaneGeometry(1, 1, segU, segV), [])
     React.useEffect(() => {
         ;(geo.attributes.position as THREE.BufferAttribute).setUsage(THREE.DynamicDrawUsage)
@@ -129,6 +131,9 @@ export default function CigarSmokeFlat({
     }
 
     useFrame(({ clock }) => {
+        // Skip the whole vertex rewrite while the plume is hidden (cigar not lit).
+        if (!visible) return
+
         const t = clock.getElapsedTime() * speed
         const pos = geo.attributes.position as THREE.BufferAttribute
 

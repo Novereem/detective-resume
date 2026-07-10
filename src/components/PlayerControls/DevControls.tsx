@@ -4,6 +4,11 @@ import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { ANCHOR } from "@/components/Game/anchors"
 
+// Dev-only console output for the object-move gizmo (anchor coords, deltas).
+// `process.env.NODE_ENV` is statically inlined, so these logs are dead-code
+// eliminated from production builds and only appear during `npm run dev`.
+const DEV_LOGS = process.env.NODE_ENV === 'development'
+
 type DevObjectMoveProps = {
     enabled?: boolean
     onBusyChange?: (busy: boolean) => void
@@ -37,8 +42,8 @@ export function DevFlyMove({
     const vel = React.useRef(new THREE.Vector3())
 
     React.useEffect(() => {
+        if (!enabled) return
         const down = (e: KeyboardEvent) => {
-            if (!enabled) return
             switch (e.code) {
                 case 'KeyW': keys.current.w = true; break
                 case 'KeyA': keys.current.a = true; break
@@ -473,23 +478,25 @@ export function DevObjectMove({ enabled = false, onBusyChange, snap = null }: De
                 const eye = ANCHOR[key]?.eye
                 const eyeStr = eye ? eye.map((v: number) => v.toFixed(3)).join(', ') : null
 
-                const sP = new THREE.Vector3().setFromMatrixPosition(selectionStartWorldMat.current)
-                const eP = new THREE.Vector3().setFromMatrixPosition(endWorldMat.current)
-                const dP = eP.clone().sub(sP)
-
-                console.group(`[DevMove] ${key}`)
-                console.log('axis', dragAxis.current, 'axisOriginW', [axisOriginW.current.x.toFixed(3), axisOriginW.current.y.toFixed(3), axisOriginW.current.z.toFixed(3)])
-                console.log('Δ_total.sinceSelect', { pos: [dP.x.toFixed(3), dP.y.toFixed(3), dP.z.toFixed(3)] })
-                console.log('NEW.anchor', { pos: [pos.x.toFixed(3), pos.y.toFixed(3), pos.z.toFixed(3)], rotXYZ: [e.x.toFixed(3), e.y.toFixed(3), e.z.toFixed(3)] })
-                console.groupEnd()
-
                 const line =
                     `${key}: { ` +
                     (eyeStr ? `eye: [${eyeStr}], ` : ``) +
                     `position: [${pos.x.toFixed(3)}, ${pos.y.toFixed(3)}, ${pos.z.toFixed(3)}], ` +
                     `rotation: [${fmtRad(e.x)}, ${fmtRad(e.y)}, ${fmtRad(e.z)}] },`
 
-                console.log('New coordinates: ' + line)
+                if (DEV_LOGS) {
+                    const sP = new THREE.Vector3().setFromMatrixPosition(selectionStartWorldMat.current)
+                    const eP = new THREE.Vector3().setFromMatrixPosition(endWorldMat.current)
+                    const dP = eP.clone().sub(sP)
+
+                    console.group(`[DevMove] ${key}`)
+                    console.log('axis', dragAxis.current, 'axisOriginW', [axisOriginW.current.x.toFixed(3), axisOriginW.current.y.toFixed(3), axisOriginW.current.z.toFixed(3)])
+                    console.log('Δ_total.sinceSelect', { pos: [dP.x.toFixed(3), dP.y.toFixed(3), dP.z.toFixed(3)] })
+                    console.log('NEW.anchor', { pos: [pos.x.toFixed(3), pos.y.toFixed(3), pos.z.toFixed(3)], rotXYZ: [e.x.toFixed(3), e.y.toFixed(3), e.z.toFixed(3)] })
+                    console.groupEnd()
+                    console.log('New coordinates: ' + line)
+                }
+
                 navigator.clipboard?.writeText(line).catch(() => { })
             }
         }
@@ -515,13 +522,13 @@ export function DevObjectMove({ enabled = false, onBusyChange, snap = null }: De
                     const m = obj.matrixWorld.clone()
                     selectionStartById.current.set(id, m.clone())
                     selectionStartWorldMat.current.copy(m)
-                    console.log('[DevMove] reset sinceSelect for', id)
+                    if (DEV_LOGS) console.log('[DevMove] reset sinceSelect for', id)
                 }
             }
 
             if (e.code === 'KeyX' && e.shiftKey) {
                 selectionStartById.current.clear()
-                console.log('[DevMove] cleared all sinceSelect starts')
+                if (DEV_LOGS) console.log('[DevMove] cleared all sinceSelect starts')
             }
         }
         const onKeyUp = (e: KeyboardEvent) => {

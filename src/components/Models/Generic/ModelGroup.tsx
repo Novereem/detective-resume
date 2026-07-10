@@ -68,6 +68,9 @@ type ModelGroupProps = ThreeElements['group'] & {
     castShadowDefault?: boolean
     receiveShadowDefault?: boolean
     magnifierOnly?: boolean
+    /** Extra scene content (e.g. an InstancedMesh of repeated sub-parts) rendered
+     *  inside the model's transformed root group, alongside the outlined parts. */
+    extras?: React.ReactNode
 }
 
 type BoxSpec = { size: Vec3; center: Vec3 }
@@ -127,6 +130,109 @@ function computeTightLocalBox(partsRoot: THREE.Object3D, localRoot: THREE.Object
 }
 
 /**
+ * Per-frame auto-hitbox recomputation, mounted ONLY for models without a manual
+ * `hitbox` (the majority pass one). Keeps the throttled AABB fit off the render
+ * loop entirely for every model that already knows its bounds.
+ */
+function AutoHitboxUpdater({
+    partsRef,
+    groupRef,
+    setAutoBox,
+}: {
+    partsRef: React.RefObject<THREE.Group | null>
+    groupRef: React.RefObject<THREE.Group | null>
+    setAutoBox: React.Dispatch<React.SetStateAction<BoxSpec | null>>
+}) {
+    useFrame(({clock}) => {
+        if ((clock.getElapsedTime() * 6) % 1 > 0.02) return
+        if (!partsRef.current || !groupRef.current) return
+
+        const next = computeTightLocalBox(partsRef.current, groupRef.current)
+        if (!next) return
+
+        setAutoBox((prev) => {
+            const eps = 1e-4
+            const same =
+                !!prev &&
+                Math.abs(prev.center[0] - next.center[0]) < eps &&
+                Math.abs(prev.center[1] - next.center[1]) < eps &&
+                Math.abs(prev.center[2] - next.center[2]) < eps &&
+                Math.abs(prev.size[0] - next.size[0]) < eps &&
+                Math.abs(prev.size[1] - next.size[1]) < eps &&
+                Math.abs(prev.size[2] - next.size[2]) < eps
+            return same ? prev : next
+        })
+    })
+
+    return null
+}
+
+/**
+ * Per-frame magnifier-visibility test, mounted ONLY for `magnifierOnly` models.
+ * Projects the model's center against the lens mask and writes the shared
+ * `visibleToMagnifierRef` the pointer handlers read.
+ */
+function MagnifierVisibilityUpdater({
+    groupRef,
+    hitbox,
+    autoBox,
+    visibleToMagnifierRef,
+}: {
+    groupRef: React.RefObject<THREE.Group | null>
+    hitbox?: { size: Vec3; center?: Vec3 }
+    autoBox: BoxSpec | null
+    visibleToMagnifierRef: React.RefObject<boolean>
+}) {
+    const {lensMaskRef, held} = useMagnifierState()
+    const centerLocalRef = React.useRef(new THREE.Vector3())
+    const centerWorldRef = React.useRef(new THREE.Vector3())
+    const centerNdcRef = React.useRef(new THREE.Vector3())
+
+    useFrame((state) => {
+        const mask = lensMaskRef.current
+        if (!held || !mask.active || !groupRef.current) {
+            visibleToMagnifierRef.current = false
+            return
+        }
+
+        // choose a local center: hitbox center -> autoBox center -> origin
+        let centerLocal: Vec3 = [0, 0, 0]
+        if (hitbox?.center) {
+            centerLocal = hitbox.center
+        } else if (autoBox) {
+            centerLocal = autoBox.center as Vec3
+        }
+
+        const cl = centerLocalRef.current
+        cl.set(centerLocal[0], centerLocal[1], centerLocal[2])
+
+        const cw = centerWorldRef.current
+        cw.copy(cl)
+        groupRef.current.localToWorld(cw)
+
+        const ndc = centerNdcRef.current
+        ndc.copy(cw).project(state.camera as THREE.PerspectiveCamera)
+
+        const persp = state.camera as THREE.PerspectiveCamera
+        const aspect = persp.aspect || 1
+
+        const lensX = mask.origin[0]
+        const lensY = mask.origin[1]
+
+        let dx = ndc.x - lensX
+        const dy = ndc.y - lensY
+        dx *= aspect
+
+        const d = Math.sqrt(dx * dx + dy * dy)
+        const extra = 0.05
+
+        visibleToMagnifierRef.current = d <= (mask.radius + extra)
+    })
+
+    return null
+}
+
+/**
  * Group of outlined parts built from `PartSpec` definitions.
  *
  * Responsibilities:
@@ -160,6 +266,7 @@ export function ModelGroup({
                                castShadowDefault = true,
                                receiveShadowDefault = true,
                                magnifierOnly = false,
+                               extras,
                                ...groupProps
                            }: ModelGroupProps) {
     const [hovered, setHovered] = React.useState(false)
@@ -168,11 +275,10 @@ export function ModelGroup({
     const groupRef = React.useRef<THREE.Group>(null)
     const partsRef = React.useRef<THREE.Group>(null)
 
-    const {lensMaskRef, held} = useMagnifierState()
+    // Read by the pointer handlers to gate interaction on magnifier-only models.
+    // Kept current by <MagnifierVisibilityUpdater>, mounted only when
+    // `magnifierOnly` is true; otherwise it stays `true` and is never read.
     const visibleToMagnifierRef = React.useRef(true)
-    const centerLocalRef = React.useRef(new THREE.Vector3())
-    const centerWorldRef = React.useRef(new THREE.Vector3())
-    const centerNdcRef = React.useRef(new THREE.Vector3())
 
     const groupThickness = outlineThickness ?? outlineWorldThickness
     const resolveScale = React.useCallback(
@@ -230,73 +336,6 @@ export function ModelGroup({
     const useHitbox = !!hitbox
     const [autoBox, setAutoBox] = React.useState<BoxSpec | null>(null)
 
-    useFrame(({clock}) => {
-        if ((clock.getElapsedTime() * 6) % 1 > 0.02) return
-        if (!!hitbox || !partsRef.current || !groupRef.current) return
-
-        const next = computeTightLocalBox(partsRef.current, groupRef.current)
-        if (!next) return
-
-        const prev = autoBox
-        const eps = 1e-4
-        const same =
-            !!prev &&
-            Math.abs(prev.center[0] - next.center[0]) < eps &&
-            Math.abs(prev.center[1] - next.center[1]) < eps &&
-            Math.abs(prev.center[2] - next.center[2]) < eps &&
-            Math.abs(prev.size[0] - next.size[0]) < eps &&
-            Math.abs(prev.size[1] - next.size[1]) < eps &&
-            Math.abs(prev.size[2] - next.size[2]) < eps
-
-        if (!same) setAutoBox(next)
-    })
-
-    useFrame((state) => {
-        if (!magnifierOnly) {
-            visibleToMagnifierRef.current = true
-            return
-        }
-
-        const mask = lensMaskRef.current
-        if (!held || !mask.active || !groupRef.current) {
-            visibleToMagnifierRef.current = false
-            return
-        }
-
-        // choose a local center: hitbox center -> autoBox center -> origin
-        let centerLocal: Vec3 = [0, 0, 0]
-        if (hitbox?.center) {
-            centerLocal = hitbox.center
-        } else if (autoBox) {
-            centerLocal = autoBox.center as Vec3
-        }
-
-        const cl = centerLocalRef.current
-        cl.set(centerLocal[0], centerLocal[1], centerLocal[2])
-
-        const cw = centerWorldRef.current
-        cw.copy(cl)
-        groupRef.current.localToWorld(cw)
-
-        const ndc = centerNdcRef.current
-        ndc.copy(cw).project(state.camera as THREE.PerspectiveCamera)
-
-        const persp = state.camera as THREE.PerspectiveCamera
-        const aspect = persp.aspect || 1
-
-        const lensX = mask.origin[0]
-        const lensY = mask.origin[1]
-
-        let dx = ndc.x - lensX
-        let dy = ndc.y - lensY
-        dx *= aspect
-
-        const d = Math.sqrt(dx * dx + dy * dy)
-        const extra = 0.05
-
-        visibleToMagnifierRef.current = d <= (mask.radius + extra)
-    })
-
     const {onPointerDown, ...restGroupProps} = groupProps as any
 
     const autoHandlers =
@@ -327,6 +366,21 @@ export function ModelGroup({
 
     return (
         <group ref={groupRef} {...restGroupProps}>
+            {!useHitbox && (
+                <AutoHitboxUpdater
+                    partsRef={partsRef}
+                    groupRef={groupRef}
+                    setAutoBox={setAutoBox}
+                />
+            )}
+            {magnifierOnly && (
+                <MagnifierVisibilityUpdater
+                    groupRef={groupRef}
+                    hitbox={hitbox}
+                    autoBox={autoBox}
+                    visibleToMagnifierRef={visibleToMagnifierRef}
+                />
+            )}
             {showManualProxy && (
                 <mesh
                     name="__manual_hitbox_interaction"
@@ -459,6 +513,8 @@ export function ModelGroup({
                     <meshBasicMaterial transparent opacity={0.2} depthWrite={false}/>
                 </mesh>
             )}
+
+            {extras}
         </group>
     )
 }

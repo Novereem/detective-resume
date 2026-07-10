@@ -10,7 +10,7 @@ export default function EscapeMenu() {
         controlsHintVisible, setControlsHintVisible,
         controlsHintPosition, setControlsHintPosition,
         moveBackToDeskEnabled, setMoveBackToDeskEnabled,
-        pixelateBase, pixelateSize, setPixelateSize, resetVisuals,
+        pixelateBase, pixelateSize, setPixelateSize,
         mouseSensBase, mouseSensitivity, setMouseSensitivity,
         isInspecting,
         orientDampingBase, orientDamping, setOrientDamping,
@@ -462,13 +462,6 @@ const group: React.CSSProperties = {
     alignContent: 'start',
     alignItems: 'start',
     gridAutoRows: 'min-content'
-}
-
-const groupTitle: React.CSSProperties = {
-    fontWeight: 700,
-    fontSize: 16,
-    marginBottom: 2,
-    opacity: 0.95,
 }
 
 const btn: React.CSSProperties = {

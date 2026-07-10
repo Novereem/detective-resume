@@ -94,7 +94,9 @@ export function FramedPlane({
                                 shading = 'standard',
                                 envMapIntensity = 1,
                                 castShadow = false,
-                                devPickable = true,
+                                // Dev-only object-picking hitbox (used by the ?move-objects gizmo).
+                                // Off in production so ~20 wall/flat planes aren't raycast targets.
+                                devPickable = process.env.NODE_ENV === 'development',
                                 textureMagnifierOnly = false,
                             }: FramedPlaneProps) {
     const [hovered, setHovered] = React.useState(false)
@@ -222,7 +224,7 @@ export function FramedPlane({
         const lensY = mask.origin[1]
 
         let dx = ndc.x - lensX
-        let dy = ndc.y - lensY
+        const dy = ndc.y - lensY
         dx *= aspect
 
         const d = Math.sqrt(dx * dx + dy * dy)

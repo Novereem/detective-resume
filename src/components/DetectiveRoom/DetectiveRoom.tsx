@@ -23,7 +23,8 @@ import { MovingObjects } from '@/components/DetectiveRoom/FunctionalObjects/Movi
 import { PuzzleObjects } from '@/components/DetectiveRoom/FunctionalObjects/PuzzleObjects'
 import { SceneEffects } from '@/components/DetectiveRoom/FunctionalObjects/Effects'
 import {TriangleLogger} from "@/components/Debug/TriangleLogger";
-import {Preload} from "@react-three/drei";
+import {ShadowController} from "@/components/DetectiveRoom/ShadowController";
+import {Preload, Stats} from "@react-three/drei";
 import {QualityProvider} from "@/components/Settings/QualityContext";
 import {UsableItemObjects} from "@/components/DetectiveRoom/FunctionalObjects/UsableItemObjects";
 import {MagnifierDebug} from "@/components/Debug/MagnifierDebug";
@@ -56,8 +57,11 @@ function Scene({
 
     usePerfMetrics()
 
-    scene.background = new THREE.Color('#3c3c3c')
-    const isDev = true;
+    React.useEffect(() => {
+        scene.background = new THREE.Color('#3c3c3c')
+    }, [scene])
+
+    const showDebug = process.env.NODE_ENV === 'development'
 
     return (
         <>
@@ -83,7 +87,7 @@ function Scene({
 
             <SceneEffects poofs={poofs} onPoofDone={onPoofDone} />
 
-            {isDev && <TriangleLogger />}
+            {showDebug && <TriangleLogger />}
         </>
     )
 }
@@ -127,8 +131,30 @@ export default function DetectiveRoom() {
         }
     }, [])
 
-    const { files, drawer_files, poofs, drawers, puzzlesConfig } = useGameState()
+    const { files, drawer_files, poofs, drawers, cardboardBoxes, puzzlesConfig } = useGameState()
     const { removePoof, handleSecretOpen, pinPuzzle, solveIdToPuzzle, requestOpenCardboardBox } = useGameActions()
+
+    // Signature of everything that changes which shadows should be re-rendered:
+    // occluders appearing/moving (files, drawer state, cardboard boxes) and the
+    // shadow settings themselves. Changing it re-opens the shadow-update window
+    // in <ShadowController>. Camera movement is intentionally excluded.
+    const shadowRefreshKey = React.useMemo(() => {
+        const drawerSig = Object.entries(drawers)
+            .map(([k, v]) => `${k}:${v?.fileAlive ? 1 : 0}`)
+            .join(',')
+        const boxSig = Object.entries(cardboardBoxes)
+            .map(([k, v]) => `${k}:${v.status}`)
+            .join(',')
+        return [
+            drawerSig,
+            boxSig,
+            files.length,
+            drawer_files.length,
+            shadowsEnabled ? 1 : 0,
+            shadowPreset.type,
+            shadowPreset.mapSize,
+        ].join('|')
+    }, [drawers, cardboardBoxes, files.length, drawer_files.length, shadowsEnabled, shadowPreset])
 
     const prevCamPosRef = React.useRef<Vec3>([0, 1, 3])
     const prevLookAtRef = React.useRef<Vec3>([0, 1, 4])
@@ -142,6 +168,21 @@ export default function DetectiveRoom() {
         params.has('move-objects') ||
         params.get('move-objects') === '1' ||
         params.get('move-objects') === 'true'
+
+    // Live FPS/ms/MB overlay (drei stats.js panel). Opt-in via ?stats so it works
+    // in dev and prod builds but never shows to résumé visitors by default.
+    const showStats =
+        params.has('stats') ||
+        params.get('stats') === '1' ||
+        params.get('stats') === 'true'
+
+    // A/B flag: `?liveshadows` disables the shadow-map freeze so shadows render
+    // every frame (pre-optimization behavior), to compare FPS with/without it.
+    const liveShadows =
+        params.has('liveshadows') ||
+        params.get('liveshadows') === '1' ||
+        params.get('liveshadows') === 'true'
+
     const [moverBusy, setMoverBusy] = React.useState(false)
 
     const shadowType =
@@ -163,7 +204,10 @@ export default function DetectiveRoom() {
                 <Canvas
                     //frameloop="demand" //Makes the camera not rotate at the start?
                     shadows={shadowsEnabled ? { type: shadowType } : false}
-                    dpr={[1, 1.25]}
+                    // The scene is nearest-neighbour pixelated (PixelateNearestFX + CSS
+                    // image-rendering), so rendering above DPR 1 just produces extra
+                    // fragments that the pixelation pass throws away. Cap at 1.
+                    dpr={1}
                     camera={{ position: [0, 1, 3], fov: 80, rotation: [0, Math.PI, 0] }}
                     gl={{
                         antialias: false,
@@ -206,9 +250,12 @@ export default function DetectiveRoom() {
 
                     <PixelateNearestFX size={pixelateSize} />
                     <CameraPoseBridge posRef={prevCamPosRef} lookAtRef={prevLookAtRef} />
+                    <ShadowController refreshKey={shadowRefreshKey} frozen={!liveShadows} />
                     <Preload all/>
 
-                    <MagnifierDebug />
+                    {process.env.NODE_ENV === 'development' && <MagnifierDebug />}
+
+                    {showStats && <Stats />}
                 </Canvas>
             </div>
 
@@ -262,8 +309,10 @@ export default function DetectiveRoom() {
                                     setMoveReq,
                                     { camera: zoomEye, lookAt: a.position as Vec3 },
                                     {
-                                        camera: prevCamPosRef.current,
-                                        lookAt: prevLookAtRef.current,
+                                        // Copy: CameraPoseBridge mutates these refs in
+                                        // place each frame, so snapshot the return pose.
+                                        camera: [...prevCamPosRef.current] as Vec3,
+                                        lookAt: [...prevLookAtRef.current] as Vec3,
                                     },
                                     PUZZLE_SOLVE_ZOOM_MS
                                 )

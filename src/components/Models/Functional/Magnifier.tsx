@@ -49,7 +49,7 @@ export const Magnifier = memo(function Magnifier({
 
         p.push({
             id: 'ring',
-            geometry: <torusGeometry args={[R + ringT * 0.1, ringT * 0.5, 24, 64]} />,
+            geometry: <torusGeometry args={[R + ringT * 0.1, ringT * 0.5, 16, 40]} />,
             position: [0, 0, 0],
             rotation: [Math.PI / 2, 0, 0],
             color,
@@ -62,7 +62,7 @@ export const Magnifier = memo(function Magnifier({
 
         p.push({
             id: 'lens',
-            geometry: <cylinderGeometry args={[R - ringT * 0.4, R - ringT * 0.4, lensT, 48]} />,
+            geometry: <cylinderGeometry args={[R - ringT * 0.4, R - ringT * 0.4, lensT, 32]} />,
             position: [0, 0, 0],
             color: '#f5f7ff',
             outlineColor,
@@ -80,7 +80,7 @@ export const Magnifier = memo(function Magnifier({
         const neckZ = -(R + neckL * 0.5)
         p.push({
             id: 'neck',
-            geometry: <cylinderGeometry args={[neckR, neckR, neckL, 32]} />,
+            geometry: <cylinderGeometry args={[neckR, neckR, neckL, 20]} />,
             rotation: [Math.PI / 2, 0, 0],
             position: [0, 0, neckZ],
             color,
@@ -94,7 +94,7 @@ export const Magnifier = memo(function Magnifier({
         const handleZ = -(R + neckL + handleL * 0.5)
         p.push({
             id: 'handle',
-            geometry: <cylinderGeometry args={[handleR, handleR, handleL, 32]} />,
+            geometry: <cylinderGeometry args={[handleR, handleR, handleL, 20]} />,
             rotation: [Math.PI / 2, 0, 0],
             position: [0, 0, handleZ],
             color: '#111111',

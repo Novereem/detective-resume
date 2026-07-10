@@ -135,7 +135,7 @@ export function useRightClickFocus(requestMove: (req: MoveRequest) => void) {
                     d = Math.max(d, Math.min(fitDist * 1.15, maxDist))
                 }
 
-                let dir = camPos.clone().sub(target)
+                const dir = camPos.clone().sub(target)
                 if (dir.lengthSq() < 1e-6) cam.getWorldDirection(dir).multiplyScalar(-1)
                 else dir.normalize()
 

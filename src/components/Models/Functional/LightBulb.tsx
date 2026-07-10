@@ -45,9 +45,7 @@ export const LightBulb = memo(function LightBulb({
                                                      baseRadius = 0.012,
                                                      collarHeight = 0.006,
                                                      glassColor = '#ffffff',
-                                                     glassTransmission = 0.98,
                                                      glassRoughness = 0.05,
-                                                     glassThickness = 0.003,
                                                      showFilament = true,
                                                      emitterColor = '#fff6c8',
                                                      emitterIntensity = 1.25,
@@ -150,38 +148,35 @@ export const LightBulb = memo(function LightBulb({
 
             {/* inner emitter */}
             <mesh position={[0, globeY + bulbRadius * 0.08, 0]}>
-                <sphereGeometry args={[emitterRadius, 24, 18]} />
+                <sphereGeometry args={[emitterRadius, 16, 12]} />
                 <meshStandardMaterial emissive={new THREE.Color(emitterColor)} emissiveIntensity={emitterIntensity} color={'#000'} roughness={1} metalness={0} />
             </mesh>
 
             {/* glass globe + short glass neck */}
             <group renderOrder={2}>
                 <mesh raycast={() => null} position={[0, globeY, 0]}>
-                    <sphereGeometry args={[bulbRadius, 32, 24]} />
-                    <meshPhysicalMaterial
+                    <sphereGeometry args={[bulbRadius, 24, 16]} />
+                    {/* Transparent standard material instead of physical transmission:
+                        transmission forces an extra full-scene render pass per frame,
+                        and is invisible at this pixelated DPR / bulb size. */}
+                    <meshStandardMaterial
                         color={glassColor}
-                        transmission={glassTransmission}
-                        thickness={glassThickness}
                         roughness={glassRoughness}
-                        ior={1.45}
-                        transparent
-                        opacity={1}
-                        reflectivity={0.1}
                         metalness={0}
+                        transparent
+                        opacity={0.35}
                         depthWrite={false}
                         side={THREE.DoubleSide}
                     />
                 </mesh>
                 <mesh raycast={() => null} position={[0, neckY, 0]}>
                     <cylinderGeometry args={[neckRadius * 0.98, neckRadius * 0.98, neckHeight * 0.9, 24]} />
-                    <meshPhysicalMaterial
+                    <meshStandardMaterial
                         color={glassColor}
-                        transmission={glassTransmission}
-                        thickness={glassThickness}
                         roughness={glassRoughness}
-                        ior={1.45}
+                        metalness={0}
                         transparent
-                        opacity={1}
+                        opacity={0.35}
                         depthWrite={false}
                         side={THREE.DoubleSide}
                     />

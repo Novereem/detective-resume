@@ -40,7 +40,7 @@ export const Cigar = memo(function Cigar({
         // body
         p.push({
             id: 'body',
-            geometry: <cylinderGeometry args={[Rt, Rb, L, 48, 1, true]} />,
+            geometry: <cylinderGeometry args={[Rt, Rb, L, 32, 1, true]} />,
             position: [0, 0, 0],
             color, outlineColor, roughness: 0.9, metalness: 0.02,
         })
@@ -48,7 +48,7 @@ export const Cigar = memo(function Cigar({
         // head
         p.push({
             id: 'headCap',
-            geometry: <sphereGeometry args={[Rt, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />,
+            geometry: <sphereGeometry args={[Rt, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />,
             position: [0, +L / 2 - eps, 0],
             color, outlineColor, roughness: 0.88, metalness: 0.02,
         })
@@ -66,7 +66,7 @@ export const Cigar = memo(function Cigar({
             // foot
             p.push({
                 id: 'footCap',
-                geometry: <sphereGeometry args={[Rb, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />,
+                geometry: <sphereGeometry args={[Rb, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />,
                 position: [0, -L / 2 + eps, 0],
                 color, outlineColor, roughness: 0.9, metalness: 0.02,
             })
@@ -77,7 +77,7 @@ export const Cigar = memo(function Cigar({
             const bandR = Math.max(Rt, Rb) + bandLift
             p.push({
                 id: 'band',
-                geometry: <cylinderGeometry args={[bandR, bandR, bandWidth, 64, 1, true]} />,
+                geometry: <cylinderGeometry args={[bandR, bandR, bandWidth, 32, 1, true]} />,
                 position: [0, bandY, 0],
                 color: '#d9c7a2', outlineColor, roughness: 0.6, metalness: 0.15,
             })
