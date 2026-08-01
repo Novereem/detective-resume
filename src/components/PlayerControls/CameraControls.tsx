@@ -171,10 +171,19 @@ export function CameraPoseBridge({
     }), [])
 
     useFrame(() => {
-        posRef.current = [camera.position.x, camera.position.y, camera.position.z]
+        // Mutate the ref arrays in place instead of reallocating two arrays every
+        // frame. Consumers that need a stable snapshot (the zoom-peek return pose)
+        // copy at read time.
+        const p = posRef.current
+        p[0] = camera.position.x
+        p[1] = camera.position.y
+        p[2] = camera.position.z
         camera.getWorldDirection(tmp.dir)
         tmp.look.copy(camera.position).add(tmp.dir)
-        lookAtRef.current = [tmp.look.x, tmp.look.y, tmp.look.z]
+        const l = lookAtRef.current
+        l[0] = tmp.look.x
+        l[1] = tmp.look.y
+        l[2] = tmp.look.z
     })
     return null
 }

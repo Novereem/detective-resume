@@ -42,43 +42,37 @@ const TUTORIAL_STEPS = [
     },
 ];
 
-const tutorialMedia: Record<string, React.ReactNode> = {
-    overview: (
-        <img
-            src="/tutorial/overview.gif"
-            alt="Overview of the detective room and goal"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-    ),
-    'look-around': (
-        <img
-            src="/tutorial/look-around.gif"
-            alt="Hold left click and move to orbit the camera"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-    ),
-    inspect: (
-        <img
-            src="/tutorial/inspect.gif"
-            alt="Left click objects to inspect them up close"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-    ),
-    'move-to': (
-        <img
-            src="/tutorial/move-to.gif"
-            alt="Right click to move to objects or areas"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-    ),
-    puzzles: (
-        <img
-            src="/tutorial/puzzles.gif"
-            alt="Solve puzzles you find to close the case"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-    ),
+const tutorialMedia: Record<string, { src: string; alt: string }> = {
+    overview: { src: '/tutorial/overview.gif', alt: 'Overview of the detective room and goal' },
+    'look-around': { src: '/tutorial/look-around.gif', alt: 'Hold left click and move to orbit the camera' },
+    inspect: { src: '/tutorial/inspect.gif', alt: 'Left click objects to inspect them up close' },
+    'move-to': { src: '/tutorial/move-to.gif', alt: 'Right click to move to objects or areas' },
+    puzzles: { src: '/tutorial/puzzles.gif', alt: 'Solve puzzles you find to close the case' },
 };
+
+// Renders the step's media, degrading to a text placeholder if the asset is
+// missing (the tutorial GIFs are not committed yet) instead of a broken image.
+function TutorialMedia({ stepId, title }: { stepId: string; title: string }) {
+    const media = tutorialMedia[stepId];
+    const [failed, setFailed] = React.useState(false);
+
+    if (!media || failed) {
+        return (
+            <span style={{ fontSize: 13, opacity: 0.8 }}>
+                Tutorial image / video for “{title}”
+            </span>
+        );
+    }
+
+    return (
+        <img
+            src={media.src}
+            alt={media.alt}
+            onError={() => setFailed(true)}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+    );
+}
 function StartupTutorialOverlay({
                                     isBootLoading,
                                     onClose,
@@ -192,11 +186,7 @@ function StartupTutorialOverlay({
                         justifyContent: 'center',
                     }}
                 >
-                    {tutorialMedia[step.id] ?? (
-                        <span style={{ fontSize: 13, opacity: 0.8 }}>
-                         Tutorial image / video for “{step.title}”
-                        </span>
-                    )}
+                    <TutorialMedia key={step.id} stepId={step.id} title={step.title} />
                 </div>
 
                 {/* Text area */}

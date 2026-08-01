@@ -53,7 +53,7 @@ export const Mug = memo(function Mug({
         // outer wall
         p.push({
             id: 'wallOuter',
-            geometry: <cylinderGeometry args={[R, R, H, 48, 1, true]} />,
+            geometry: <cylinderGeometry args={[R, R, H, 32, 1, true]} />,
             position: [0, 0, 0],
             color,
             outlineColor,
@@ -67,7 +67,7 @@ export const Mug = memo(function Mug({
         // inner wall
         p.push({
             id: 'wallInner',
-            geometry: <cylinderGeometry args={[innerR, innerR, innerH, 48, 1, true]} />,
+            geometry: <cylinderGeometry args={[innerR, innerR, innerH, 32, 1, true]} />,
             position: [0, -rimH / 2, 0],
             color,
             outlineColor,
@@ -84,7 +84,7 @@ export const Mug = memo(function Mug({
         const rimTube = rimH * 0.5
         p.push({
             id: 'rimTop',
-            geometry: <torusGeometry args={[rimRadius, rimTube, 24, 64]} />,
+            geometry: <torusGeometry args={[rimRadius, rimTube, 16, 40]} />,
             rotation: [Math.PI / 2, 0, 0],
             position: [0, H / 2 - rimTube * 0.8, 0],
             color,
@@ -98,7 +98,7 @@ export const Mug = memo(function Mug({
 
         p.push({
             id: 'rimBottom',
-            geometry: <torusGeometry args={[rimRadius, rimTube, 24, 64]} />,
+            geometry: <torusGeometry args={[rimRadius, rimTube, 16, 40]} />,
             rotation: [Math.PI / 2, 0, 0],
             position: [0, -height/2, 0],
             color,
@@ -114,7 +114,7 @@ export const Mug = memo(function Mug({
         // bottom disk – override this id to hide your secret
         p.push({
             id: 'bottom',
-            geometry: <cylinderGeometry args={[innerR, innerR, bottomT, 48, 1, false]} />,
+            geometry: <cylinderGeometry args={[innerR, innerR, bottomT, 32, 1, false]} />,
             position: [0, -H / 2 + bottomT / 2, 0],
             color,
             outlineColor,
@@ -128,7 +128,7 @@ export const Mug = memo(function Mug({
         // extra inner bottom to avoid see-through at grazing angles
         p.push({
             id: 'bottomInner',
-            geometry: <cylinderGeometry args={[innerR * 0.995, innerR * 0.995, bottomT * 0.6, 48, 1, false]} />,
+            geometry: <cylinderGeometry args={[innerR * 0.995, innerR * 0.995, bottomT * 0.6, 32, 1, false]} />,
             position: [0, -H / 2 + bottomT * 0.6 +0.01, 0],
             color,
             outlineColor,

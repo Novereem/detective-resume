@@ -7,6 +7,13 @@ import type { Vec3 } from '@/components/Types/room'
 import {useManagedTexture} from "@/components/Textures/useManagedTexture";
 import {useQuality} from "@/components/Settings/QualityContext";
 
+// Reusable scratch objects for the per-frame leaf sway, so the animation loop
+// allocates nothing (previously a new Object3D per frame + a Quaternion and
+// Euler per leaf per frame).
+const _swayDummy = new THREE.Object3D()
+const _swayQuat = new THREE.Quaternion()
+const _swayEuler = new THREE.Euler()
+
 type Inherited = Omit<React.ComponentProps<typeof ModelGroup>, 'parts' | 'materialsById'>
 
 export type PlantBambooProps = Inherited & {
@@ -128,7 +135,7 @@ export const PlantBamboo = memo(function PlantBamboo({
         // Outer pot shell
         p.push({
             id: 'potBody',
-            geometry: <cylinderGeometry args={[radiusTop, radiusBottom, height - lipH, 64, 1, true]} />,
+            geometry: <cylinderGeometry args={[radiusTop, radiusBottom, height - lipH, 40, 1, true]} />,
             position: [0, (-(height) / 2) + (height - lipH) / 2, 0],
             color, outlineColor, roughness: 0.85, metalness: 0.05,
         })
@@ -143,7 +150,7 @@ export const PlantBamboo = memo(function PlantBamboo({
         const sleeveH = Math.min(0.035, height - lipH - 0.005)
         p.push({
             id: 'potInnerSleeve',
-            geometry: <cylinderGeometry args={[innerTopR, Math.max(0.01, radiusBottom - wall), sleeveH, 48, 1, true]} />,
+            geometry: <cylinderGeometry args={[innerTopR, Math.max(0.01, radiusBottom - wall), sleeveH, 32, 1, true]} />,
             position: [0, +height / 2 - lipH - sleeveH / 2, 0],
             color, outlineColor, roughness: 0.85, metalness: 0.05,
         })
@@ -152,7 +159,7 @@ export const PlantBamboo = memo(function PlantBamboo({
         const soilR = Math.max(0.02, innerTopR - soilInset + 0.012)
         p.push({
             id: 'soil',
-            geometry: <cylinderGeometry args={[soilR, soilR-0.01, soilT, 48]} />,
+            geometry: <cylinderGeometry args={[soilR, soilR-0.01, soilT, 32]} />,
             position: [0, +height / 2 - lipH - soilT / 2 - 0.002, 0],
             color: '#3b2f28',
             outlineColor, roughness: 1.0, metalness: 0.0,
@@ -161,7 +168,7 @@ export const PlantBamboo = memo(function PlantBamboo({
         // Bottom base/cap
         p.push({
             id: 'potBase',
-            geometry: <cylinderGeometry args={[radiusBottom + 0.006, radiusBottom + 0.006, 0.008, 32]} />,
+            geometry: <cylinderGeometry args={[radiusBottom + 0.006, radiusBottom + 0.006, 0.008, 24]} />,
             position: [0, -height / 2 - 0.004, 0],
             color, outlineColor, roughness: 0.85, metalness: 0.05,
         })
@@ -471,12 +478,13 @@ export const PlantBamboo = memo(function PlantBamboo({
         if (!sway || !leafRef.current || !showBranchesAndLeaves || leafAnchors.length === 0) return
         const t = clock.getElapsedTime() * swaySpeed * Math.PI * 0.5
         const amp = THREE.MathUtils.degToRad(swayAmpDeg)
-        const dummy = new THREE.Object3D()
+        const dummy = _swayDummy
         for (let i = 0; i < leafAnchors.length; i++) {
             const a = leafAnchors[i]
-            const extra = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.sin(t + a.phase) * amp, 0))
+            _swayEuler.set(0, Math.sin(t + a.phase) * amp, 0)
+            _swayQuat.setFromEuler(_swayEuler)
             dummy.position.copy(a.pos)
-            dummy.quaternion.copy(a.quat).multiply(extra)
+            dummy.quaternion.copy(a.quat).multiply(_swayQuat)
             dummy.scale.set(a.len, a.wid, 1)
             dummy.updateMatrix()
             leafRef.current.setMatrixAt(i, dummy.matrix)

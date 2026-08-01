@@ -60,7 +60,7 @@ export const Clock = memo(function Clock({
         // back plate
         p.push({
             id: 'backPlate',
-            geometry: <cylinderGeometry args={[R, R, backT, 64, 1, false]} />,
+            geometry: <cylinderGeometry args={[R, R, backT, 48, 1, false]} />,
             rotation: [Math.PI / 2, 0, 0],
             position: [0, 0, zCursor + backT / 2],
             color, outlineColor, roughness: 0.7, metalness: 0.0,
@@ -74,14 +74,14 @@ export const Clock = memo(function Clock({
             const frameR = Math.max(0.02, outerR - w)
             p.push({
                 id: `frame_${i}`,
-                geometry: <cylinderGeometry args={[outerR, outerR, h, 96, 1, true]} />,
+                geometry: <cylinderGeometry args={[outerR, outerR, h, 64, 1, true]} />,
                 rotation: [Math.PI / 2, 0, 0],
                 position: [0, 0, zCursor + h / 2],
                 color, outlineColor, roughness: 0.6, metalness: 0.0,
             })
             p.push({
                 id: `frame_fill_${i}`,
-                geometry: <cylinderGeometry args={[frameR, frameR, h, 64, 1, false]} />,
+                geometry: <cylinderGeometry args={[frameR, frameR, h, 48, 1, false]} />,
                 rotation: [Math.PI / 2, 0, 0],
                 position: [0, 0, zCursor + h / 2],
                 color, outlineColor, roughness: 0.6, metalness: 0.0,
@@ -95,7 +95,7 @@ export const Clock = memo(function Clock({
         // face
         p.push({
             id: 'face',
-            geometry: <cylinderGeometry args={[faceR, faceR, faceT, 96, 1, false]} />,
+            geometry: <cylinderGeometry args={[faceR, faceR, faceT, 64, 1, false]} />,
             rotation: [Math.PI / 2, Math.PI / 2, 0],
             position: [0, 0, zCursor + faceT / 2],
             color: '#f4f2ea',
@@ -106,7 +106,7 @@ export const Clock = memo(function Clock({
         // glass
         p.push({
             id: 'glass',
-            geometry: <cylinderGeometry args={[faceR + 0.001, faceR + 0.001, glassT, 64]} />,
+            geometry: <cylinderGeometry args={[faceR + 0.001, faceR + 0.001, glassT, 48]} />,
             rotation: [Math.PI / 2, 0, 0],
             position: [0, 0, zCursor + glassT / 2],
             color: '#ffffff',
@@ -130,6 +130,9 @@ export const Clock = memo(function Clock({
     const secondRef = useRef<THREE.Mesh>(null!)
     const minuteRef = useRef<THREE.Mesh>(null!)
     const hourRef = useRef<THREE.Mesh>(null!)
+    // Last whole-second the hands were positioned for; lets the animation skip
+    // the (allocating) date math on the ~59/60 frames where nothing visibly moves.
+    const lastTickRef = useRef<number>(-1)
 
     const secondLen = faceR * 0.95
     const secondT = 0.0025
@@ -158,7 +161,10 @@ export const Clock = memo(function Clock({
         if (hourRef.current) hourRef.current.rotation.z = hourAngle
     }, [minuteAngle, hourAngle])
 
-    // animate
+    // animate — the visible hand positions only change on whole-second
+    // boundaries (the second hand snaps per second; the minute/hour sweep is
+    // sub-pixel per frame at this scale), so we skip all work on frames that
+    // fall within the same second. This also drops the per-frame `new Date()`.
     useFrame(({ clock }) => {
         if (!running) return
 
@@ -167,10 +173,14 @@ export const Clock = memo(function Clock({
         let sAngle: number
 
         if (realTime) {
-            const now = new Date()
-            const secFloat = now.getSeconds() + now.getMilliseconds() / 1000
-            const sec = Math.floor(secFloat)
-            const min = now.getMinutes() + secFloat / 60
+            const nowMs = Date.now()
+            const tick = Math.floor(nowMs / 1000)
+            if (tick === lastTickRef.current) return
+            lastTickRef.current = tick
+
+            const now = new Date(nowMs)
+            const sec = now.getSeconds()
+            const min = now.getMinutes() + sec / 60
             const hr  = (now.getHours() % 12) + min / 60
 
             mAngle = -((min / 60) * Math.PI * 2) + Math.PI / 2
@@ -178,6 +188,10 @@ export const Clock = memo(function Clock({
             sAngle = -((sec / 60) * Math.PI * 2) + Math.PI / 2
         } else {
             const t = clock.getElapsedTime() * speed
+            const tick = Math.floor(t)
+            if (tick === lastTickRef.current) return
+            lastTickRef.current = tick
+
             const sec = Math.floor(t % 60)
             const min = t / 60
             const hr  = min / 60 / 12

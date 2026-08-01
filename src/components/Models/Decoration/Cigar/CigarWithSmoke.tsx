@@ -5,6 +5,11 @@ import { useFrame } from '@react-three/fiber'
 import Cigar, { type CigarProps } from './Cigar'
 import CigarSmokeFlat from "@/components/Effects/CigarSmoke";
 
+// Reusable scratch quaternions for the upright-smoke correction (avoids
+// allocating two per render).
+const _cwsQWorld = new THREE.Quaternion()
+const _cwsQInv = new THREE.Quaternion()
+
 type Props = Omit<CigarProps, 'children'> & {
     lit?: boolean
     footOutset?: number
@@ -22,15 +27,15 @@ export default function CigarWithSmoke({
     const footAnchor = React.useRef<THREE.Group>(null)
     const upright = React.useRef<THREE.Group>(null)
 
-    const qWorld = new THREE.Quaternion()
-    const qInv = new THREE.Quaternion()
     useFrame(() => {
+        // Only needs to keep the smoke upright while it's actually visible (lit).
+        if (!lit) return
         const a = footAnchor.current
         const u = upright.current
         if (!a || !u) return
-        a.getWorldQuaternion(qWorld)
-        qInv.copy(qWorld).invert()
-        u.quaternion.copy(qInv)
+        a.getWorldQuaternion(_cwsQWorld)
+        _cwsQInv.copy(_cwsQWorld).invert()
+        u.quaternion.copy(_cwsQInv)
     })
 
     return (

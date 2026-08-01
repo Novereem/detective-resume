@@ -121,7 +121,7 @@ function RecenterOnce({
         root.updateWorldMatrix(true, true)
         const box = new THREE.Box3()
         root.traverse((obj) => {
-            // @ts-ignore
+            // @ts-expect-error three typings: isMesh/geometry are not on Object3D
             if (obj?.isMesh && obj.geometry) {
                 const mat: any = (obj as any).material
                 if (!(mat?.isMeshStandardMaterial || mat?.isMeshBasicMaterial)) return

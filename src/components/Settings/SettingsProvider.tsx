@@ -99,6 +99,12 @@ const MODELS_QUALITY_KEY  = 'gfx.models.quality.v1'
 const BACK_TO_DESK_BTN_KEY = 'ui.backToDesk.enabled.v1'
 const FLY_ENABLED_KEY      = 'extra.fly.enabled.v1'
 
+const SHADOW_PRESETS: Record<ShadowQuality, ShadowPreset> = {
+    low:    { type: 'basic',   mapSize: 512,  radius: 0, bias: -0.0009, normalBias: 0.005, near: 0.1,  far: 6.5 },
+    medium: { type: 'pcf',     mapSize: 1024, radius: 1, bias: -0.0009, normalBias: 0.01,  near: 0.08, far: 6.5 },
+    high:   { type: 'pcfsoft', mapSize: 2048, radius: 3, bias: -0.0008, normalBias: 0.02,  near: 0.05, far: 7.0 },
+}
+
 /**
  * Root provider for all settings related to controls, visuals and extras.
  *
@@ -231,12 +237,6 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         if (!hadOrientValRef.current)  { setOrientDamping(runtimeDefault);     hadOrientValRef.current  = true }
     }, [])
 
-    const SHADOW_PRESETS: Record<ShadowQuality, ShadowPreset> = {
-        low:    { type: 'basic',   mapSize: 512,  radius: 0, bias: -0.0009, normalBias: 0.005, near: 0.1,  far: 6.5 },
-        medium: { type: 'pcf',     mapSize: 1024, radius: 1, bias: -0.0009, normalBias: 0.01,  near: 0.08, far: 6.5 },
-        high:   { type: 'pcfsoft', mapSize: 2048, radius: 3, bias: -0.0008, normalBias: 0.02,  near: 0.05, far: 7.0 },
-    }
-
     React.useEffect(() => {
         const se = localStorage.getItem(SHADOWS_ENABLED_KEY)
         const sq = localStorage.getItem(SHADOW_QUALITY_KEY) as ShadowQuality | null
@@ -290,12 +290,6 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
 
     React.useEffect(() => {
         if (loadedRef.current) {
-            localStorage.setItem(BACK_TO_DESK_BTN_KEY, moveBackToDeskEnabled ? '1' : '0')
-        }
-    }, [moveBackToDeskEnabled])
-
-    React.useEffect(() => {
-        if (loadedRef.current) {
             localStorage.setItem(FLY_ENABLED_KEY, flyEnabled ? '1' : '0')
         }
     }, [flyEnabled])
@@ -304,7 +298,11 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         loadedRef.current = true
     }, [])
 
-    const value: SettingsState = {
+    // Memoized so the context value only changes when a setting actually
+    // changes, a parent re-render (e.g. boot/tutorial state) no longer forces
+    // every useSettings() consumer, including 3D components, to re-render.
+    // (setters from useState / useCallback are stable and omitted from deps.)
+    const value = React.useMemo<SettingsState>(() => ({
         menuOpen, setMenuOpen,
         controlsHintVisible, setControlsHintVisible,
         controlsHintPosition, setControlsHintPosition,
@@ -326,7 +324,14 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         resetControlsToDefaults,
         resetVideoToDefaults,
         flyEnabled, setFlyEnabled,
-    }
+    }), [
+        menuOpen, controlsHintVisible, controlsHintPosition, moveBackToDeskEnabled,
+        pixelateBase, pixelateSize, mouseSensBase, mouseSensitivity, isInspecting,
+        orientDampingBase, orientDamping, shadowsEnabled, shadowQuality, modelQuality,
+        flyEnabled, shadowPreset,
+        initializePixelBase, resetVisuals, initializeMouseSensitivity,
+        initializeOrientDamping, resetControlsToDefaults, resetVideoToDefaults,
+    ])
 
     return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
