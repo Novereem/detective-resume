@@ -61,6 +61,14 @@ html, body { margin: 0; height: 100%; }
     color: var(--coastal-ink);
 }
 
+.coastal-chrome--with-home {
+    grid-template-columns: auto 1fr;
+}
+
+.coastal-home-link {
+    justify-self: start;
+}
+
 .coastal-theme-switch {
     display: flex;
     align-items: center;
@@ -1369,12 +1377,18 @@ html, body { margin: 0; height: 100%; }
 .coastal-case-study {
     display: grid;
     grid-template-columns: minmax(12rem, 0.78fr) minmax(15rem, 1.22fr);
-    gap: clamp(1.1rem, 2.5vw, 2rem);
+    grid-template-areas:
+        "intro details"
+        "footer details";
+    grid-template-rows: auto auto;
+    column-gap: clamp(1.1rem, 2.5vw, 2rem);
+    row-gap: 1.25rem;
     transform: none;
 }
 
 .coastal-case-study__intro {
-    align-self: center;
+    grid-area: intro;
+    align-self: end;
 }
 
 .coastal-case-study__intro .coastal-index {
@@ -1425,7 +1439,11 @@ html, body { margin: 0; height: 100%; }
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin-top: 1.25rem;
+}
+
+.coastal-case-study__footer {
+    grid-area: footer;
+    align-self: start;
 }
 
 .coastal-case-study__tags span {
@@ -1445,6 +1463,7 @@ html, body { margin: 0; height: 100%; }
 
 .coastal-case-study__details {
     display: grid;
+    grid-area: details;
     align-content: center;
     gap: 0.75rem;
 }
@@ -1815,6 +1834,14 @@ html, body { margin: 0; height: 100%; }
         grid-template-columns: 1fr;
     }
 
+    .coastal-case-study {
+        grid-template-areas:
+            "intro"
+            "details"
+            "footer";
+        grid-template-rows: auto;
+    }
+
     .coastal-case-study,
     .coastal-project-index {
         min-height: auto;
@@ -2086,12 +2113,12 @@ html, body { margin: 0; height: 100%; }
 
     .coastal-case-study-sheet > .coastal-project-sheet__close {
         top: 0.65rem;
-        right: 0.75rem;
+        right: calc(1rem + env(safe-area-inset-right));
     }
 
     .coastal-case-study-sheet__scroll {
         max-height: 94svh;
-        padding: 3.4rem 0.7rem 1rem;
+        padding: 3.4rem 0 1rem;
     }
 
     .coastal-case-study-sheet__stack {

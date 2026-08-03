@@ -63,7 +63,7 @@ export default function CoastalResume() {
     return (
         <main className="coastal-site coastal-site--resume">
             <CoastalCanvas />
-            <CoastalChrome />
+            <CoastalChrome homeLabel={t("nav.backToHomeShort")} />
 
             <CoastalStory
                 labels={labels}
@@ -134,6 +134,8 @@ export default function CoastalResume() {
                                     <p>{t("projects.caseStudy.goalBody")}</p>
                                 </div>
                             </div>
+                        </div>
+                        <div className="coastal-case-study__footer">
                             <div className="coastal-case-study__tags" aria-label={t("projects.caseStudy.technologyLabel")}>
                                 {quiddyTech.map((technology) => <span key={technology}>{technology}</span>)}
                             </div>

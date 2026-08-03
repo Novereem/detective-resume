@@ -1,11 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type CoastalTheme = "light" | "dark";
 
 const STORAGE_KEY = "coastal-theme";
+
+type CoastalChromeProps = {
+    homeLabel?: string;
+};
 
 const getInitialTheme = (): CoastalTheme => {
     const documentTheme = document.documentElement.dataset.coastalTheme;
@@ -21,7 +26,7 @@ const getInitialTheme = (): CoastalTheme => {
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
-export default function CoastalChrome() {
+export default function CoastalChrome({ homeLabel }: CoastalChromeProps) {
     const [theme, setTheme] = useState<CoastalTheme>("light");
     const [ready, setReady] = useState(false);
 
@@ -46,7 +51,12 @@ export default function CoastalChrome() {
     }, [ready, theme]);
 
     return (
-        <header className="coastal-chrome">
+        <header className={`coastal-chrome${homeLabel ? " coastal-chrome--with-home" : ""}`}>
+            {homeLabel && (
+                <Link className="coastal-button coastal-button--outline coastal-home-link" href="/">
+                    {homeLabel}
+                </Link>
+            )}
             <div
                 className="coastal-theme-switch"
                 role="group"
