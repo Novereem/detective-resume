@@ -8,27 +8,29 @@
       "experience": "Werkervaring",
       "education": "Opleiding",
       "contact": "Contact",
+      "previousSection": "Vorige sectie",
+      "nextSection": "Volgende sectie",
       "backToHomeLong": "Terug naar home",
       "backToHomeShort": "Home"
     },
     "hero": {
-      "badge": "Open voor (afstudeer)stage · afstuderen in 2026",
-      "subtitle": "Software Engineer & UI/UX Designer.",
-      "description": "Ik ontwerp en bouw digitale producten van A tot Z: van user flows en prototypes tot geteste, uitgerolde code. Ik combineer graag sterke engineering-praktijken met duidelijke, memorabele gebruikerservaringen.",
+      "badge": "HBO-ICT afgestudeerd · Software engineer",
+      "subtitle": "Software Engineer.",
+      "description": "Ik vertaal complexe vraagstukken naar doordachte, onderhoudbare digitale oplossingen. Daarbij combineer ik development, UX en onderzoek, en coördineer ik het werk van contextanalyse tot implementatie en overdracht.",
       "downloadCv": "Download cv (PDF)",
       "contactCta": "Neem contact op",
       "emailLabel": "noovereem@gmail.com"
     },
     "about": {
       "heading": "Over mij",
-      "body1": "Ik ben een nieuwsgierige software engineer die graag complexe problemen vertaalt naar eenvoudige, bruikbare experiences. Ik werk over de hele stack, maar ik geef het meest om hoe mensen daadwerkelijk met het product omgaan en om kwalitatieve, onderhoudbare software.",
-      "body2": "Ik heb meerdere grote groepsprojecten geleid met echte stakeholders, waarbij ik fungeerde als de brug tussen design, development en de behoeften van de opdrachtgever. Ik vind het belangrijk dat iedereen weet wat we bouwen en waarom.",
-      "body3": "Momenteel studeer ik HBO-ICT & Software Engineering aan Fontys Hogeschool (afstuderen in 2026).",
+      "body1": "Ik ben Noah. Ik ben software engineer en combineer development met UX en onderzoek. Ik bouw software die duidelijk is in gebruik, achter de schermen goed te onderhouden blijft en met het project mee kan groeien. Ik werk graag aan projecten met een duidelijk maatschappelijk doel.",
+      "body2": "Ik blijf gedurende een project nauw betrokken bij opdrachtgevers, stakeholders en teamgenoten. Die gesprekken helpen me te begrijpen wat belangrijk is, praktische keuzes te maken en zowel de gebruikerservaring als de technische kwaliteit in het oog te houden.",
+      "body3": "Ik heb HBO-ICT & Software Engineering aan Fontys Hogeschool ICT in 2026 afgerond.",
       "cardName": "Noah Overeem",
       "cardRole": "Software engineer · UI/UX Designer",
       "portraitAlt": "Portret van Noah Overeem",
       "snapshotLabel": "Snapshot",
-      "snapshotText": "Web & backend development, game-geïnspireerde experiences, UX-gedreven denken.",
+      "snapshotText": "Hoi, welkom op mijn cv-website!",
       "focusLabel": "Focusgebieden",
       "focusBullet1": "Interactieve portfolio’s en verhalende experiences",
       "focusBullet2": "Praktische webtools (kalenders, dashboards, soundboards)",
@@ -36,35 +38,41 @@
     },
     "skills": {
       "heading": "Vaardigheden",
-      "technicalHeading": "Technisch",
-      "collabHeading": "Samenwerking, leiderschap, software & UX",
-      "collabBullet1": "1,5 jaar ervaring als project lead op groepsprojecten met echte stakeholders zoals Sanquin en LunarFlow.",
-      "collabBullet2": "Comfortabel in het vertalen van stakeholderbehoeften naar concrete taken.",
-      "collabBullet3": "Planning met SCRUM-methoden, user stories, sprints en duidelijke keuzes in scope.",
-      "collabBullet4": "Gesprekken faciliteren tussen design- en developmentteamgenoten.",
-      "collabBullet5": "Maken van wireframes, user flows en interactieve prototypes voordat er gebouwd wordt.",
-      "collabBullet6": "Opgetreden als allround troubleshooter: zowel functionele businessproblemen oplossen als omgaan met complexe teamdynamiek en individuele zorgen, met discretie en empathie."
+      "hardSkillsHeading": "Hard skills",
+      "softSkillsHeading": "Soft skills",
+      "softSkillBullet1": "Duidelijke communicatie met opdrachtgevers, stakeholders en teamgenoten, waarbij verwachtingen, beslissingen en vervolgstappen helder blijven.",
+      "softSkillBullet2": "Praktische oplossingen vinden binnen software en UX, met aandacht voor gebruikersbehoeften, technische kwaliteit, tijd en scope.",
+      "softSkillBullet3": "Planning en coördinatie volgens Scrum en Agile werkwijzen, met duidelijke prioriteiten, voortgang en overdrachten.",
+      "softSkillBullet4": "Onderzoek en feedback vertalen naar concrete productkeuzes en technische beslissingen."
     },
     "experience": {
       "heading": "Werkervaring",
-      "aldiTitle": "Winkelmedewerker · Aldi",
-      "aldiPeriod": "2023 – nov 2025",
-      "aldiSubtitle": "Retail · bijbaan",
-      "aldiBullet1": "Klantcontact, kassa en vakkenvullen in een drukke, vaak onderbezette supermarkt.",
-      "aldiBullet2": "Efficiënt werken onder tijdsdruk, collega’s helpen waar nodig en samen met teamleiders taken plannen.",
-      "aldiBullet3": "Weerbaarheid opgebouwd en duidelijk leren communiceren met een brede groep klanten.",
-      "sahTitle": "IT-supportspecialist · Studentaanhuis",
-      "sahPeriod": "2021 – 2023",
-      "sahSubtitle": "On-site & remote IT-support",
-      "sahBullet1": "Klanten geholpen met hardware-, software- en netwerkproblemen aan huis.",
-      "sahBullet2": "Technische problemen en oplossingen in duidelijke, niet-technische taal uitgelegd.",
-      "sahBullet3": "Afspraken zelfstandig gepland en de verantwoordelijkheid genomen voor het eindresultaat.",
-      "earlierExperience": "Eerdere retailervaring bij Albert Heijn en Blokker (2019–2020), met focus op klantcontact en samenwerken in een team."
+      "internshipsHeading": "Stages",
+      "partTimeHeading": "Bijbanen",
+      "ijsfonteinTitle": "Software engineering stagiair · IJsfontein",
+      "ijsfonteinPeriod": "Feb 2026 - jul 2026",
+      "ijsfonteinSubtitle": "Amsterdam · Quiddy voor Jellinek/Tactus",
+      "ijsfonteinBullet1": "Gewerkt aan de herontwikkeling van Quiddy, een Flutter- en Laravel-app die jongeren van 16 tot 25 helpt om te stoppen met roken.",
+      "ijsfonteinBullet2": "De overstap gemaakt van een legacy codebase naar een onderhoudbare MVP in Laravel en Flutter.",
+      "ijsfonteinBullet3": "Real-time chat gebouwd met Laravel Reverb en WebSockets, plus een GitLab CI/CD-pipeline naar DigitalOcean.",
+      "aldiTitle": "Winkelmedewerker · ALDI",
+      "aldiPeriod": "Aug 2023 - nov 2025",
+      "aldiSubtitle": "Scherpenzeel",
+      "aldiBullet1": "Klanten geholpen en kassa- en vakkenwerk uitgevoerd in een drukke winkelomgeving.",
+      "deventitTitle": "Software development stagiair · DEVENTIT",
+      "deventitPeriod": "Feb 2023 - jul 2023",
+      "deventitSubtitle": "Bunschoten-Spakenburg · Atlantis",
+      "deventitBullet1": "Functionaliteit voor meetingagenda's ontwikkeld in het product Atlantis.",
+      "deventitBullet2": "Gewerkt in een bestaande codebase met unit tests en een bestaand releaseproces.",
+      "sahTitle": "IT-supportmedewerker · Studentaanhuis.nl",
+      "sahPeriod": "Feb 2021 - jun 2023",
+      "sahSubtitle": "Scherpenzeel · Support aan huis",
+      "sahBullet1": "Technische problemen bij klanten aan huis opgelost en de oplossing in begrijpelijke taal uitgelegd."
     },
     "education": {
       "heading": "Opleiding",
       "fontysTitle": "HBO ICT & Software Engineering",
-      "fontysPeriod": "2020 – verwacht 2026",
+      "fontysPeriod": "2020 - 2026 · Voltooid",
       "fontysSubtitle": "Fontys Hogeschool ICT, Eindhoven",
       "fontysBullet1": "Gespecialiseerd in software engineering met een sterke focus op UX en design.",
       "fontysBullet2": "Projecten gebouwd variërend van backend-gedreven API’s tot interactieve webexperiences en gamified concepten.",
@@ -75,21 +83,156 @@
     },
     "contact": {
       "heading": "Contact",
-      "body1": "Interesse om samen te werken, een afstudeerstage aan te bieden of te sparren over een van deze projecten? De snelste manier om mij te bereiken is via e-mail.",
-      "body2": "Ik ben vooral geïnteresseerd in rollen als junior software engineer, full-stack developer of UX-minded engineer, terwijl ik verder groei als project lead en flexibele communicator.",
+      "title": "Neem contact op",
+      "body1": "Wil je een project bespreken, ideeën uitwisselen of contact opnemen? Via e-mail bereik je me het snelst.",
+      "body2": "Mijn werk staat op GitHub. Mijn professionele achtergrond is ook te vinden op LinkedIn.",
       "emailCta": "Mail Noah",
       "linkedinLabel": "LinkedIn",
       "githubLabel": "GitHub"
     },
     "projects": {
-      "sectionTitle": "Uitgelichte projecten",
-      "sectionSubtitle": "Een mix van solo-projecten en groepsprojecten waarin ik de lead had.",
-      "sectionMeta": "Inhoud is gelijk: dezelfde projecten staan ook in het detective-pad.",
+      "sectionTitle": "Quiddy",
       "viewDetailsCta": "Bekijk projectdetails",
       "close": "Sluiten",
+      "caseStudy": {
+        "label": "Afstudeerstage / IJsfontein / 2026",
+        "summary": "Quiddy helpt jongvolwassenen om te stoppen met roken, alleen of samen met een buddy. Ik werkte eraan tijdens mijn afstudeerstage bij IJsfontein, een Amsterdams bureau dat serious games en digitale producten met een maatschappelijk doel maakt.",
+        "scopeLabel": "Rol",
+        "scopeBody": "Ik bepaalde de productrichting en bouwde de volledige applicatie opnieuw. Daarbij werkte ik samen met developers van IJsfontein, een designstagiair en een verslavingsexpert van Jellinek.",
+        "goalLabel": "Opdracht",
+        "goalBody": "De bestaande Quiddy-app begrijpen, bepalen wat de moeite waard was om te behouden en IJsfontein achterlaten met een product dat het team echt kon voortzetten.",
+        "technologyLabel": "Technologie gebruikt voor Quiddy",
+        "challengeLabel": "Startpunt",
+        "challengeBody": "Jellinek werd de nieuwe producteigenaar van Quiddy, terwijl de oude app data en verantwoordelijkheden verspreidde over Laravel, WordPress en Firebase.",
+        "contributionLabel": "Aanpak",
+        "contributionBody": "In plaats van de oude app na te bouwen, deed ik onderzoek naar stoppen met roken en vergelijkbare apps, verkleinde ik de featureset en bouwde ik de app en belangrijkste flows vanaf de basis opnieuw.",
+        "deliveryLabel": "Resultaat",
+        "deliveryBody": "Een nieuwe MVP in Flutter en Laravel, met een duidelijkere route om te stoppen, realtime buddychat en een onderhoudbare basis voor de overdracht.",
+        "openCaseStudyCta": "Bekijk de volledige case",
+        "dialog": {
+          "eyebrow": "Afstudeercase / IJsfontein × Jellinek / 2026",
+          "title": "Quiddy opnieuw bouwen voor de gebruikers én het team dat het overneemt",
+          "intro": "Quiddy helpt jongeren om te stoppen met roken, zelfstandig of samen met een buddy. Mijn afstudeeropdracht was om het overgenomen product opnieuw te beoordelen, de technische basis te herbouwen en te zorgen dat IJsfontein het na mijn stage praktisch kon voortzetten.",
+          "facts": [
+            {
+              "label": "Rol",
+              "value": "Afstudeerstagiair, verantwoordelijk voor productrichting en full-stackontwikkeling"
+            },
+            {
+              "label": "Samenwerking",
+              "value": "IJsfontein-ontwikkelaars, een designstagiair en een verslavingsexpert van Jellinek"
+            },
+            {
+              "label": "Scope",
+              "value": "Productonderzoek, UX, frontend, backend, database en overdracht"
+            },
+            {
+              "label": "Resultaat",
+              "value": "Een gerichte MVP met een gedeployde backend en een basis voor vervolg"
+            }
+          ],
+          "notes": [
+            {
+              "label": "01 / Vertrekpunt",
+              "title": "Waarom de oude app nabouwen niet genoeg was",
+              "body": [
+                "Quiddy verhuisde van het Trimbos-instituut en Innovation Kite naar Jellinek, waarbij IJsfontein verantwoordelijk werd voor herontwikkeling en onderhoud. De bestaande applicatie combineerde Flutter, Laravel, WordPress en Firebase, terwijl documentatie en data-eigenaarschap onduidelijk waren.",
+                "De bestaande applicatie simpelweg nabouwen zou hetzelfde onderhoudsprobleem behouden. Daarom gebruikte ik de overname als kans om eerst opnieuw te bepalen wat in het product thuishoorde."
+              ],
+              "highlights": [
+                "Versnipperde legacyarchitectuur",
+                "Beperkte documentatie",
+                "Een brede featureset zonder samenhangend stoptraject"
+              ]
+            },
+            {
+              "label": "02 / Productrichting",
+              "title": "Bepalen wat Quiddy echt nodig had",
+              "body": [
+                "Ik combineerde onderzoek naar stoppen met roken, analyse van de bestaande applicatie, requirementsprioritering en feedback van Jellineks verslavingsexpert. Ik bepaalde hoe de ondersteuning in het product samenkwam, terwijl Jellinek verantwoordelijk bleef voor de zorginhoud. Features werden afgewogen op gebruikerswaarde, relevantie voor stoppen, implementatie-inspanning en vervolgwaarde voor IJsfontein.",
+                "Dit leverde een gerichte MVP op rond een stopplan, ondersteuning bij trek, zelfmonitoring, zichtbare voortgang en buddy-ondersteuning. Brede feeds en grote contentonderdelen liet ik buiten scope. Ideeën met een lagere prioriteit, zoals ondersteuning bij een slip of terugval, notificaties en buddydoelen, werden vervolgwerk."
+              ],
+              "highlights": [
+                "Het stopplan als ruggengraat",
+                "Ondersteuning bij trek en inzicht in triggers",
+                "Gerichte buddyhulp in plaats van een sociaal platform"
+              ]
+            },
+            {
+              "label": "03 / Experience design",
+              "title": "Ontwerpen rond momenten, niet rond een menu met features",
+              "body": [
+                "De flows werden iteratief ontwikkeld met een designstagiair en beoordeeld met IJsfontein en Jellinek. De centrale keuze was om te ontwerpen voor verschillende momenten in de stoppoging: structuur tijdens het plannen, zo weinig mogelijk stappen tijdens trek en reflectie nadat patronen zijn vastgelegd.",
+                "De features delen informatie zodat ze als één product werken. Het stopplan voedt de trekondersteuning, gelogde momenten vormen bruikbare patronen en voortgang maakt die patronen inzichtelijk. De toon blijft steunend en niet-veroordelend, zonder streaks of loss-aversionmechanieken die terugval bestraffen."
+              ],
+              "highlights": [
+                "Rust: plannen en voorbereiden",
+                "Trek: reageren met minimale frictie",
+                "Reflectie: gelogde patronen omzetten in inzicht"
+              ]
+            },
+            {
+              "label": "04 / Architectuur",
+              "title": "Eén begrijpelijk systeem in plaats van vier overlappende systemen",
+              "body": [
+                "Ik herbouwde de applicatie als één Flutter-client die communiceert met één Laravel-API en één PostgreSQL-database. Flutter en Laravel waren allebei nieuw voor me, dus ik begon met een werkende authenticatieslice en verfijnde de architectuur via terugkerende reviews met de ontwikkelaars van IJsfontein.",
+                "De Flutter-applicatie gebruikt een feature-based structuur, de Laravel-backend volgt de conventies van het framework en validatie vindt op iedere grens plaats. Databaseregels staan in het schema en migrations blijven de bron van waarheid, waardoor het project eenvoudiger te starten, begrijpen en wijzigen is."
+              ],
+              "highlights": [
+                "Flutter-client",
+                "Laravel-API",
+                "PostgreSQL-database"
+              ]
+            },
+            {
+              "label": "05 / Moeilijkste technische onderdeel",
+              "title": "Realtime buddychat end-to-end werkend krijgen",
+              "body": [
+                "Buddyondersteuning is onderdeel van Quiddy's identiteit. Daardoor was realtime chat de belangrijkste complexe feature om end-to-end te bewijzen. Ik had voor dit project nog niet met WebSockets gewerkt, dus ik bouwde die kennis op via onderzoek, prototypes en reviews met de ontwikkelaars van IJsfontein. Van daaruit implementeerde ik de verbinding, authenticatie en eventflow in Flutter en Laravel met Laravel Reverb en het Pusher-protocol.",
+                "De realtime laag kreeg eigen geautomatiseerde dekking naast de black-box end-to-endtests van de backend. Dat vangnet controleert complete gebruikersroutes in plaats van alleen losse implementatiedetails."
+              ],
+              "highlights": [
+                "Geauthenticeerde WebSocketverbindingen",
+                "Realtime berichten tussen buddies",
+                "End-to-end- en realtimetestdekking"
+              ]
+            },
+            {
+              "label": "06 / Overdracht",
+              "title": "Iets achterlaten waar IJsfontein mee verder kon",
+              "body": [
+                "De backendcode verhuisde naar de GitLab-workflow van IJsfontein. De pipeline bouwt en test dezelfde containerimage die naar DigitalOcean wordt gedeployed. Een merge naar de hoofdbranch kan de backend daardoor testen en uitrollen zonder een los handmatig proces. De Flutter-app bleef een demonstratiebuild. Geautomatiseerde frontendtests en distributie via de appstores bleven vervolgwerk.",
+                "Architectuurdiagrammen, beslissingen en repositorydocumentatie reizen met de code mee. Het doel was niet alleen een werkende demonstratie, maar een project dat een andere ontwikkelaar kan oppakken zonder afhankelijk te zijn van de bouwer."
+              ],
+              "highlights": [
+                "GitLab CI/CD naar DigitalOcean",
+                "Getest artifact doorgezet naar deployment",
+                "Architectuur- en vervolgdocumentatie"
+              ]
+            }
+          ],
+          "outcomeLabel": "Resultaat / Vervolg",
+          "outcomeTitle": "Een werkende MVP met duidelijk vervolgwerk",
+          "outcomeBody": "Bijna de volledige prioritaire MVP-scope is afgerond, inclusief de moeilijkste feature: realtime buddychat. Het resultaat is een samenhangende productrichting en een onderhoudbare technische basis die IJsfontein kan voortzetten in plaats van opnieuw te beginnen.",
+          "continuationLabel": "Bewust doorgeschoven naar de volgende fase",
+          "continuation": [
+            "Geautomatiseerde frontendtests en distributie via de appstores",
+            "Gestructureerd gebruikersonderzoek via de feedbackflow die al in de app zit",
+            "Ondersteuning bij een slip of terugval en de resterende UX-verfijningen",
+            "Productieafspraken over privacy, bewaartermijnen en chatmoderatie"
+          ]
+        }
+      },
+      "otherProjects": {
+        "label": "Projectindex",
+        "title": "Meer werk",
+        "showButton": "Toon andere projecten",
+        "hideButton": "Verberg andere projecten"
+      },
       "items": {
         "detective-resume": {
           "title": "Detective Resume",
+          "period": "september 2025 - februari 2026",
           "role": "Solo developer & UX designer",
           "tagline": "Interactieve 3D-cv-website voor recruiters en engineers.",
           "bullets": [
@@ -110,6 +253,7 @@
         },
         "tabletop-tunes-2": {
           "title": "TableTopTunes 2",
+          "period": "september 2024 - juli 2025",
           "role": "Solo full-stack developer",
           "tagline": "Soundboard web app voor tabletop RPG- en D&D-sessies.",
           "bullets": [
@@ -130,6 +274,7 @@
         },
         "lunarflow": {
           "title": "LunarFlow – Eclipse marketingkalender",
+          "period": "februari 2025 - juli 2025",
           "role": "UX designer & team lead",
           "tagline": "Planningstool-concept voor het marketingteam van de Eclipse Foundation.",
           "bullets": [
@@ -146,6 +291,7 @@
         },
         "sanquin": {
           "title": "Sanquin blood donation app",
+          "period": "september 2024 - februari 2025",
           "role": "Frontend lead & team lead",
           "tagline": "Gamified concept om bloeddonoren te motiveren vaker te doneren.",
           "bullets": [

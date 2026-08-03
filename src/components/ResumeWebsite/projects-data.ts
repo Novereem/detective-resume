@@ -22,7 +22,7 @@ export type Project = {
 export const featuredProjects: Project[] = [
     {
         id: "detective-resume",
-        period: "2025 Q3-4",
+        period: "September 2025 - February 2026",
         tech: ["Next.js", "TypeScript", "React Three Fiber", "Three.js"],
         actions: [
             {
@@ -38,7 +38,7 @@ export const featuredProjects: Project[] = [
     },
     {
         id: "tabletop-tunes-2",
-        period: "2024 Q3 - 2025 Q2",
+        period: "September 2024 - July 2025",
         tech: [".NET 8 Web API", "TypeScript", "React", "MySQL", "Docker"],
         actions: [
             {
@@ -50,13 +50,13 @@ export const featuredProjects: Project[] = [
     },
     {
         id: "lunarflow",
-        period: "2025 Q1-2",
+        period: "February 2025 - July 2025",
         tech: ["Figma", "Material Design 3", "Design systems"],
         detailImage: "/resume-images/projects/lunarflow.jpg",
     },
     {
         id: "sanquin",
-        period: "2024 Q3-4",
+        period: "September 2024 - February 2025",
         tech: ["React Native", "Figma", "Component-driven UI"],
         detailImage: "/resume-images/projects/sanquin.jpg",
     },
