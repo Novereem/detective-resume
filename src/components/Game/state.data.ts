@@ -310,7 +310,7 @@ export const initialSnapshot: GameSnapshot = {
                 inspect: {
                     type: "text",
                     id: "puzzle-graduation-date",
-                    prompt: "Which date is my expected graduation date? [yyyy-mm-dd]",
+                    prompt: "On which date did I graduate from Fontys? [yyyy-mm-dd]",
                     answers: [
                         "2026",
                         /^(0?7|july|juli)$/i,

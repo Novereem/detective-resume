@@ -8,27 +8,29 @@
       "experience": "Experience",
       "education": "Education",
       "contact": "Contact",
+      "previousSection": "Previous section",
+      "nextSection": "Next section",
       "backToHomeLong": "Back to home",
       "backToHomeShort": "Home"
     },
     "hero": {
-      "badge": "Open to internships · graduating in 2026",
-      "subtitle": "Software Engineer & UI/UX Designer.",
-      "description": "I design and build digital products end-to-end: from user flows and prototypes to tested, deployed code. I enjoy combining strong engineering practices with clear, memorable user experiences.",
+      "badge": "HBO ICT graduate · Software engineer",
+      "subtitle": "Software Engineer.",
+      "description": "I turn complex problems into thoughtful, maintainable digital solutions. I combine development, UX and research, and coordinate the work from context analysis to implementation and handover.",
       "downloadCv": "Download CV (PDF)",
       "contactCta": "Contact me",
       "emailLabel": "noovereem@gmail.com"
     },
     "about": {
       "heading": "About",
-      "body1": "I'm a curious software engineer who likes turning complex problems into simple, usable experiences. I work across the stack, where I care most about how people actually interact with the product, and quality maintainable software.",
-      "body2": "I've led multiple big group projects with real stakeholders as the main bridge between design, development and stakeholders needs, and I enjoy making sure everyone knows what we're building and why.",
-      "body3": "Currently studying HBO ICT & Software Engineering at Fontys University (graduating in 2026).",
+      "body1": "I'm Noah. I'm a software engineer who combines development with UX and research. I build software that is clear to use, maintainable behind the scenes and designed to scale with the project. I enjoy working on projects with a clear social purpose.",
+      "body2": "I stay close to clients, stakeholders and teammates throughout a project. Those conversations help me understand what matters, make practical decisions and keep both the user experience and technical quality in view.",
+      "body3": "I completed HBO ICT & Software Engineering at Fontys University of Applied Sciences in 2026.",
       "cardName": "Noah Overeem",
       "cardRole": "Software engineer · UI/UX Designer",
       "portraitAlt": "Portrait of Noah Overeem",
       "snapshotLabel": "Snapshot",
-      "snapshotText": "Web & backend development, game-inspired experiences, UX-driven thinking.",
+      "snapshotText": "Hi, welcome to my resume website!",
       "focusLabel": "Focus areas",
       "focusBullet1": "Interactive portfolios and storytelling experiences",
       "focusBullet2": "Practical web tools (calendars, dashboards, soundboards)",
@@ -36,35 +38,41 @@
     },
     "skills": {
       "heading": "Skills",
-      "technicalHeading": "Technical",
-      "collabHeading": "Collaboration, leadership, software & UX",
-      "collabBullet1": "1.5 years of experience as a project lead on group projects with real stakeholders such as Sanquin and LunarFlow.",
-      "collabBullet2": "Comfortable translating stakeholder needs into concrete tasks.",
-      "collabBullet3": "Planning using SCRUM methods with user stories, sprints and clear scope trade-offs.",
-      "collabBullet4": "Facilitating discussions between design and development teammates.",
-      "collabBullet5": "Creating wireframes, user flows and interactive prototypes before building.",
-      "collabBullet6": "Acted as a holistic troubleshooter, resolving functional business issues while simultaneously navigating complex team dynamics and individual concerns with discretion and empathy."
+      "hardSkillsHeading": "Hard skills",
+      "softSkillsHeading": "Soft skills",
+      "softSkillBullet1": "Clear communication with clients, stakeholders and teammates, keeping expectations, decisions and next steps easy to follow.",
+      "softSkillBullet2": "Practical problem-solving across software and UX, balancing user needs, technical quality, time and scope.",
+      "softSkillBullet3": "Planning and coordination through Scrum and Agile ways of working, with clear priorities, progress and handovers.",
+      "softSkillBullet4": "Research and feedback translated into concrete product and technical decisions."
     },
     "experience": {
       "heading": "Experience",
-      "aldiTitle": "Store employee · Aldi",
-      "aldiPeriod": "2023 – Nov 2025",
-      "aldiSubtitle": "Retail · part-time",
-      "aldiBullet1": "Customer service, checkout and stocking in a hectic, understaffed and busy retail environment.",
-      "aldiBullet2": "Working efficiently under time pressure and helping colleagues where needed, and working alongside team leaders to manage and plan tasks.",
-      "aldiBullet3": "Building resilience and clear communication with a wide range of customers.",
-      "sahTitle": "IT support specialist · Studentaanhuis",
-      "sahPeriod": "2021 – 2023",
-      "sahSubtitle": "On-site & remote IT support",
-      "sahBullet1": "Helped customers with hardware, software and network issues at home.",
-      "sahBullet2": "Explained technical problems and solutions in clear, non-technical language.",
-      "sahBullet3": "Managed appointments independently and took responsibility for outcomes.",
-      "earlierExperience": "Earlier retail experience at Albert Heijn and Blokker (2019–2020) building customer contact and teamwork skills."
+      "internshipsHeading": "Internships",
+      "partTimeHeading": "Part-time jobs",
+      "ijsfonteinTitle": "Software engineering graduate intern · IJsfontein",
+      "ijsfonteinPeriod": "Feb 2026 - Jul 2026",
+      "ijsfonteinSubtitle": "Amsterdam · Quiddy for Jellinek/Tactus",
+      "ijsfonteinBullet1": "Worked on the redevelopment of Quiddy, a Flutter and Laravel app that helps 16 to 25 year olds stop smoking.",
+      "ijsfonteinBullet2": "Moved the product from a legacy codebase to a maintainable MVP in Laravel and Flutter.",
+      "ijsfonteinBullet3": "Built real-time chat with Laravel Reverb and WebSockets, plus a GitLab CI/CD pipeline to DigitalOcean.",
+      "aldiTitle": "Store employee · ALDI",
+      "aldiPeriod": "Aug 2023 - Nov 2025",
+      "aldiSubtitle": "Scherpenzeel",
+      "aldiBullet1": "Helped customers and worked across checkout and stocking tasks in a busy store.",
+      "deventitTitle": "Software development intern · DEVENTIT",
+      "deventitPeriod": "Feb 2023 - Jul 2023",
+      "deventitSubtitle": "Bunschoten-Spakenburg · Atlantis",
+      "deventitBullet1": "Developed meeting agenda functionality for the Atlantis product.",
+      "deventitBullet2": "Worked in an existing codebase with unit tests and an established release process.",
+      "sahTitle": "IT support specialist · Studentaanhuis.nl",
+      "sahPeriod": "Feb 2021 - Jun 2023",
+      "sahSubtitle": "Scherpenzeel · On-site support",
+      "sahBullet1": "Solved technical problems for customers at home and explained the solution in clear language."
     },
     "education": {
       "heading": "Education",
       "fontysTitle": "HBO ICT & Software Engineering",
-      "fontysPeriod": "2020 – expected 2026",
+      "fontysPeriod": "2020 - 2026 · Completed",
       "fontysSubtitle": "Fontys University of Applied Sciences, Eindhoven",
       "fontysBullet1": "Specialised in software engineering with a strong UX and design focus.",
       "fontysBullet2": "Built projects ranging from backend-heavy APIs to interactive web experiences and gamified concepts.",
@@ -75,21 +83,156 @@
     },
     "contact": {
       "heading": "Contact",
-      "body1": "Interested in working together, offering a graduation internship or chatting about any of these projects? The fastest way to reach me is by email.",
-      "body2": "I'm especially interested in roles around junior software engineer, full-stack developer or UX-minded engineer, while growing as a project lead and adaptable communicator.",
+      "title": "Get in touch",
+      "body1": "Want to discuss a project, exchange ideas or get in touch? Email is the quickest way to reach me.",
+      "body2": "You can also find my work on GitHub and my professional background on LinkedIn.",
       "emailCta": "Email Noah",
       "linkedinLabel": "LinkedIn",
       "githubLabel": "GitHub"
     },
     "projects": {
-      "sectionTitle": "Featured projects",
-      "sectionSubtitle": "A mix of solo builds and team projects I led.",
-      "sectionMeta": "Info parity: the same projects appear in the detective room path.",
+      "sectionTitle": "Quiddy",
       "viewDetailsCta": "View project details",
       "close": "Close",
+      "caseStudy": {
+        "label": "Graduation internship / IJsfontein / 2026",
+        "summary": "Quiddy helps young adults stop smoking, either alone or with a buddy. I worked on it during my graduation internship at IJsfontein, an Amsterdam studio that builds serious games and digital products with a social purpose.",
+        "scopeLabel": "Role",
+        "scopeBody": "I led the product direction and full-stack rebuild. Along the way, I worked with IJsfontein's developers, a design intern and Jellinek's addiction expert.",
+        "goalLabel": "Assignment",
+        "goalBody": "Understand the existing Quiddy app, decide what was worth keeping and leave IJsfontein with a product it could realistically continue.",
+        "technologyLabel": "Technology used for Quiddy",
+        "challengeLabel": "Starting point",
+        "challengeBody": "Quiddy was moving to Jellinek as its new product owner, while the old app spread data and responsibilities across Laravel, WordPress and Firebase.",
+        "contributionLabel": "Approach",
+        "contributionBody": "Instead of copying the old app, I researched smoking cessation and similar products, narrowed the feature set and rebuilt the app and its main flows from scratch.",
+        "deliveryLabel": "Result",
+        "deliveryBody": "A new Flutter and Laravel MVP with a clearer quit journey, real-time buddy chat and a maintainable foundation for handover.",
+        "openCaseStudyCta": "Explore the case study",
+        "dialog": {
+          "eyebrow": "Graduation case study / IJsfontein × Jellinek / 2026",
+          "title": "Rebuilding Quiddy for the people who use it and the team inheriting it",
+          "intro": "Quiddy helps young adults quit smoking, alone or with a buddy. My graduation assignment was to rethink the inherited product, rebuild its technical foundation and make the result practical for IJsfontein to continue after my internship.",
+          "facts": [
+            {
+              "label": "Role",
+              "value": "Graduation intern responsible for product direction and full-stack development"
+            },
+            {
+              "label": "Collaboration",
+              "value": "IJsfontein engineers, a design intern and Jellinek's addiction expert"
+            },
+            {
+              "label": "Scope",
+              "value": "Product research, UX, frontend, backend, database and handover"
+            },
+            {
+              "label": "Result",
+              "value": "A focused MVP with a deployed backend and a foundation for continuation"
+            }
+          ],
+          "notes": [
+            {
+              "label": "01 / Starting point",
+              "title": "Why copying the old app was not enough",
+              "body": [
+                "Quiddy was moving from the Trimbos Institute and Innovation Kite to Jellinek, with IJsfontein taking responsibility for redevelopment and maintenance. The existing application combined Flutter, Laravel, WordPress and Firebase, while documentation and data ownership were unclear.",
+                "Simply reproducing that application would have preserved the same maintenance problem. I treated the takeover as an opportunity to reconsider what belonged in the product before rebuilding it."
+              ],
+              "highlights": [
+                "Fragmented legacy architecture",
+                "Limited documentation",
+                "A broad feature set without one coherent journey"
+              ]
+            },
+            {
+              "label": "02 / Product direction",
+              "title": "Choosing what Quiddy actually needed",
+              "body": [
+                "I combined smoking-cessation research, analysis of the existing application, requirements prioritisation and feedback from Jellinek's addiction expert. I shaped how the support fitted into the product, while Jellinek remained responsible for the clinical content. Features were weighed against user value, relevance to quitting, implementation effort and continuation value for IJsfontein.",
+                "This produced a focused MVP centred on quit planning, craving support, self-monitoring, visible progress and buddy-based support. Broader feeds and large content areas were left out of scope. Lower-priority ideas such as slip and relapse support, notifications and buddy goals became continuation work."
+              ],
+              "highlights": [
+                "Quit planning as the backbone",
+                "Craving support and trigger awareness",
+                "Focused peer support instead of a social platform"
+              ]
+            },
+            {
+              "label": "03 / Experience design",
+              "title": "Designing around moments, not a menu of features",
+              "body": [
+                "The flows were developed iteratively with a design intern and reviewed with IJsfontein and Jellinek. The central decision was to design for different moments in the quitting journey: structure while planning, as few steps as possible during a craving, and reflection after patterns have been logged.",
+                "The features share information so they feel like one product. A quit plan informs craving support, logged cravings create useful patterns and progress turns those patterns into something users can act on. The tone remains supportive and non-judgemental, without streak or loss-aversion mechanics that punish setbacks."
+              ],
+              "highlights": [
+                "Calm: plan and prepare",
+                "Craving: respond with minimal friction",
+                "Reflection: turn logged patterns into insight"
+              ]
+            },
+            {
+              "label": "04 / Architecture",
+              "title": "One understandable system instead of four overlapping ones",
+              "body": [
+                "I rebuilt the application as one Flutter client communicating with one Laravel API and one PostgreSQL database. Flutter and Laravel were both new to me, so I started with a working authentication slice and refined the architecture through recurring reviews with IJsfontein's developers.",
+                "The Flutter application uses a feature-based structure, the Laravel backend follows framework conventions and validation happens at each boundary. Database rules live in the schema and migrations remain the source of truth, making the project easier to clone, understand and change."
+              ],
+              "highlights": [
+                "Flutter client",
+                "Laravel API",
+                "PostgreSQL database"
+              ]
+            },
+            {
+              "label": "05 / Hardest technical slice",
+              "title": "Getting realtime buddy chat working end to end",
+              "body": [
+                "Buddy support is central to Quiddy's identity, which made realtime chat the most important complex feature to prove end to end. I had not worked with WebSockets before, so I built up that knowledge through research, prototypes and reviews with IJsfontein's developers. From there, I implemented the connection, authentication and event flow across Flutter and Laravel using Laravel Reverb and the Pusher protocol.",
+                "The realtime layer received its own automated coverage alongside the backend's black-box end-to-end suite. That safety net checks complete user journeys instead of only isolated implementation details."
+              ],
+              "highlights": [
+                "Authenticated WebSocket connections",
+                "Realtime buddy messaging",
+                "End-to-end and realtime test coverage"
+              ]
+            },
+            {
+              "label": "06 / Handover",
+              "title": "Leaving something IJsfontein could continue",
+              "body": [
+                "The backend code moved into IJsfontein's GitLab workflow, where the pipeline builds and tests the same container image it deploys to DigitalOcean. A merge to the main branch can therefore test and deploy the backend without a separate manual process. The Flutter app remained a demonstration build, with automated frontend testing and app-store distribution left for continuation.",
+                "Architecture diagrams, decisions and repository documentation travel with the code. The goal was not only a working demonstration, but a project another developer could pick up without depending on the person who built it."
+              ],
+              "highlights": [
+                "GitLab CI/CD to DigitalOcean",
+                "Tested artifact promoted to deployment",
+                "Architecture and continuation documentation"
+              ]
+            }
+          ],
+          "outcomeLabel": "Outcome / Continuation",
+          "outcomeTitle": "A working MVP with the remaining work made clear",
+          "outcomeBody": "Nearly the full priority MVP scope was completed, including the hardest feature: realtime buddy chat. The result is a coherent product direction and a maintainable technical foundation that IJsfontein can continue rather than restart.",
+          "continuationLabel": "Deliberately left for the next phase",
+          "continuation": [
+            "Frontend automated testing and app-store distribution",
+            "Structured end-user testing through the feedback flow already in the app",
+            "Slip and relapse support plus the remaining UX refinements",
+            "Production privacy, retention and chat-moderation agreements"
+          ]
+        }
+      },
+      "otherProjects": {
+        "label": "Project index",
+        "title": "More work",
+        "showButton": "Show other projects",
+        "hideButton": "Hide other projects"
+      },
       "items": {
         "detective-resume": {
           "title": "Detective Resume",
+          "period": "September 2025 - February 2026",
           "role": "Solo developer & UX designer",
           "tagline": "Interactive 3D resume website for recruiters and engineers.",
           "bullets": [
@@ -110,6 +253,7 @@
         },
         "tabletop-tunes-2": {
           "title": "TableTopTunes 2",
+          "period": "September 2024 - July 2025",
           "role": "Solo full-stack developer",
           "tagline": "Soundboard web app for tabletop RPGs and D&D sessions.",
           "bullets": [
@@ -130,6 +274,7 @@
         },
         "lunarflow": {
           "title": "LunarFlow – Eclipse marketing calendar",
+          "period": "February 2025 - July 2025",
           "role": "UX designer & team lead",
           "tagline": "Planning tool concept for Eclipse Foundation’s marketing team.",
           "bullets": [
@@ -146,6 +291,7 @@
         },
         "sanquin": {
           "title": "Sanquin blood donation app",
+          "period": "September 2024 - February 2025",
           "role": "Frontend lead & team lead",
           "tagline": "Gamified concept to motivate blood donors to donate more often.",
           "bullets": [

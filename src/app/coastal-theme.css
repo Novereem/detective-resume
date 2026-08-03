@@ -1,0 +1,116 @@
+/*
+ * Central coastal theme tokens.
+ * Adjust the light and dark palettes here; components should consume these
+ * variables rather than defining theme-specific colors of their own.
+ */
+html {
+    --coastal-browser-background: #ffffff;
+    background: var(--coastal-browser-background);
+}
+
+html[data-coastal-theme="dark"] {
+    --coastal-browser-background: #050505;
+}
+
+body {
+    background: var(--coastal-browser-background);
+}
+
+.coastal-site {
+    color-scheme: light;
+    --coastal-paper: #ffffff;
+    --coastal-ink: #000000;
+    --coastal-muted: #535353;
+    --coastal-blue: #92cde5;
+    --coastal-blue-soft: #d9edf5;
+    --coastal-accent: #8f8f8f;
+    --coastal-label: #8f8f8f;
+    --coastal-rule: rgba(0, 0, 0, 0.28);
+
+    /* Animated coastal canvas */
+    --coastal-sea-fill: #ffffff;
+    --coastal-sea-line: #000000;
+    --coastal-line-rgb: 6, 34, 61;
+    --coastal-orb: #f68561;
+    --coastal-orb-mode: sun;
+
+    /* Notebook surfaces */
+    --coastal-note-paper: #ffffff;
+    --coastal-note-line: rgba(6, 34, 61, 0.18);
+    --coastal-note-margin: rgba(246, 133, 97, 0.42);
+    --coastal-note-hole: #bcc3c4;
+    --coastal-note-hole-ring: rgba(6, 34, 61, 0.28);
+
+    /* Overlays and media */
+    --coastal-image-placeholder: #e8ecec;
+    --coastal-modal-overlay-clear: rgba(18, 49, 65, 0);
+    --coastal-modal-overlay: rgba(18, 49, 65, 0.2);
+    --coastal-modal-shadow: rgba(18, 49, 65, 0.3);
+
+    /*
+     * Typography
+     * Change the homepage and resume type system here. The Detective Room is
+     * intentionally separate and does not consume these coastal tokens.
+     */
+    --coastal-font-body: system-ui, "Segoe UI", sans-serif;
+    --coastal-font-display: Georgia, "Times New Roman", serif;
+    --coastal-font-mono: "Cascadia Mono", Consolas, monospace;
+
+    /* Responsive type scale */
+    --coastal-type-display-xl: clamp(3rem, 6.8vw, 7rem);
+    --coastal-type-display-lg: clamp(2.15rem, 5.2vw, 5rem);
+    --coastal-type-display-md: clamp(2rem, 4vw, 4.5rem);
+    --coastal-type-display-sm: clamp(1.75rem, 3vw, 3.25rem);
+    --coastal-type-heading-lg: clamp(1rem, 1.25vw, 1.35rem);
+    --coastal-type-heading-md: clamp(0.9375rem, 1vw, 1.0625rem);
+    --coastal-type-body-lg: clamp(0.9375rem, 1.1vw, 1.0625rem);
+    --coastal-type-body: clamp(0.8125rem, 0.92vw, 0.9375rem);
+    --coastal-type-body-sm: clamp(0.75rem, 0.78vw, 0.8125rem);
+    --coastal-type-button: 0.8125rem;
+    --coastal-type-label: clamp(0.6875rem, 0.72vw, 0.75rem);
+    --coastal-type-micro: 0.6875rem;
+
+    /* Weight, rhythm and tracking */
+    --coastal-weight-regular: 400;
+    --coastal-weight-medium: 500;
+    --coastal-weight-semibold: 600;
+    --coastal-weight-bold: 700;
+    --coastal-leading-display: 0.95;
+    --coastal-leading-heading: 1.15;
+    --coastal-leading-body: 1.5;
+    --coastal-leading-relaxed: 1.65;
+    --coastal-tracking-tight: -0.04em;
+    --coastal-tracking-heading: -0.02em;
+    --coastal-tracking-label: 0.12em;
+}
+
+html[data-coastal-theme="dark"] .coastal-site {
+    color-scheme: dark;
+    --coastal-paper: #050505;
+    --coastal-ink: #f7f7f4;
+    --coastal-muted: #aaa9a3;
+    --coastal-blue: #3f6687;
+    --coastal-blue-soft: #17242d;
+    --coastal-accent: #a5a5a0;
+    --coastal-label: #a5a5a0;
+    --coastal-rule: rgba(255, 255, 255, 0.28);
+
+    /* White birds and waves, subdued dark-grey wind, blue moon */
+    --coastal-sea-fill: #050505;
+    --coastal-sea-line: #f7f7f4;
+    --coastal-line-rgb: 82, 85, 88;
+    --coastal-orb: #6ba7ff;
+    --coastal-orb-mode: moon;
+
+    /* Inverted notebook */
+    --coastal-note-paper: #0a0a0a;
+    --coastal-note-line: rgba(214, 230, 242, 0.18);
+    --coastal-note-margin: rgba(91, 166, 255, 0.48);
+    --coastal-note-hole: #3e4347;
+    --coastal-note-hole-ring: rgba(255, 255, 255, 0.3);
+
+    --coastal-image-placeholder: #15191c;
+    --coastal-modal-overlay-clear: rgba(0, 0, 0, 0);
+    --coastal-modal-overlay: rgba(185, 211, 235, 0.12);
+    --coastal-modal-shadow: rgba(0, 0, 0, 0.72);
+}

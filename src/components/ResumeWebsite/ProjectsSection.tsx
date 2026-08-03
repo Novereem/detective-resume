@@ -105,13 +105,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                     <h2 className="text-base font-semibold uppercase tracking-[0.2em] text-zinc-400">
                         {t("sectionTitle")}
                     </h2>
-                    <p className="mt-1 text-base text-zinc-300">
-                        {t("sectionSubtitle")}
-                    </p>
                 </div>
-                <p className="text-sm text-zinc-500">
-                    {t("sectionMeta")}
-                </p>
             </div>
 
             <div className="grid items-stretch gap-5 md:grid-cols-2 lg:gap-6">
@@ -131,7 +125,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                 </h3>
                                 {project.period && (
                                     <span className="text-sm text-zinc-400">
-                                        {project.period}
+                                        {t(`${itemKey}.period`)}
                                     </span>
                                 )}
                             </div>
@@ -252,7 +246,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                                 <p className="text-xs text-zinc-400">
                                                     {t(`${itemKey}.role`)}
                                                     {activeProject.period
-                                                        ? ` · ${activeProject.period}`
+                                                        ? ` · ${t(`items.${activeProject.id}.period`)}`
                                                         : ""}
                                                 </p>
                                             </div>
